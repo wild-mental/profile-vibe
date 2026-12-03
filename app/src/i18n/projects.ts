@@ -448,7 +448,7 @@ export const LUXROBO: LuxroboCopy = {
     ko: [
       {
         title:
-          "미국 파트너사 교육사업 개발 협력 (USRA 연구재단, SDI Innovation 등)",
+          "미국 파트너사 교육사업 개발 협력 (USRA 연구재단, SDI Innovations 등)",
         pressIntro: "보도자료: ",
         pressLinks: [
           {
@@ -507,7 +507,7 @@ export const LUXROBO: LuxroboCopy = {
     en: [
       {
         title:
-          "Education-business co-development with US partners (USRA Research Foundation, SDI Innovation, etc.)",
+          "Education-business co-development with US partners (USRA Research Foundation, SDI Innovations, etc.)",
         pressIntro: "Press: ",
         pressLinks: [
           {

@@ -3,12 +3,14 @@ import { EvidenceImageButton } from "@/components/ui/EvidenceImageButton";
 import { useLang, useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import { KDT_COHORTS, KDT_STATS } from "@/data/kdt";
+import { renderInlineStrong } from "@/lib/renderInlineStrong";
+import { LearnerReviews } from "./LearnerReviews";
 import type { CohortRow } from "@/types";
 
 /**
  * "성과 증명 / Proven Results" — consolidates three evidence blocks:
- *  1. enterprise IT-training satisfaction,
- *  2. a LinkedIn peer recommendation,
+ *  1. scores and reviews from training for working professionals,
+ *  2. one reliability message backed by commit history and a peer recommendation,
  *  3. the KDT long-track program record (stats always visible; the bulky
  *     per-cohort evidence cards live behind a disclosure toggle).
  */
@@ -39,52 +41,46 @@ export function AchievementsSection() {
       </div>
 
       <div className="tile-container-1100">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          <div id="satisfaction-evidence" className="info-card h-full">
-            <h3>
-              <i className="bi bi-bar-chart-line-fill" />
-              {t(s.satisfactionCardTitle)}
-            </h3>
-            <EvidenceImageButton
-              natural
-              className="mt-2"
-              image={{
-                src:
-                  lang === "en"
-                    ? "/assets/enterprise-it-training-satisfaction_en.png"
-                    : "/assets/enterprise-it-training-satisfaction.png",
-                caption: t(s.satisfactionImageCaption),
-              }}
-            />
-            <p className="evidence-summary">
-              <span className="evidence-summary-tag">
-                {t(s.satisfactionTag)}
-              </span>
-              <span className="evidence-summary-clients">
-                {t(s.satisfactionClients)}
-              </span>
-            </p>
-          </div>
+        <LearnerReviews />
 
-          <div className="info-card h-full">
-            <h3>
-              <i className="bi bi-chat-square-quote-fill" />
-              {t(s.linkedInCardTitle)}
-            </h3>
-            <EvidenceImageButton
-              natural
-              className="mt-2"
-              image={{
-                src: "/assets/linkedin-recommendation-kakao-kidsnote.png",
-                caption: t(s.linkedInImageCaption),
-              }}
-            />
-            <blockquote className="linkedin-quote">
-              <p className="linkedin-quote-text">{t(s.linkedInQuote)}</p>
-              <cite className="linkedin-quote-cite">
-                {t(s.linkedInQuoteCite)}
-              </cite>
-            </blockquote>
+        <div className="info-card reliability mt-6">
+          <h3>
+            <i className="bi bi-shield-check" />
+            {t(s.reliabilityTitle)}
+          </h3>
+          <p className="reliability-message">
+            {renderInlineStrong(t(s.reliabilityMessage))}
+          </p>
+          <div className="reliability-evidence">
+            <figure>
+              <EvidenceImageButton
+                natural
+                image={{
+                  src:
+                    lang === "en"
+                      ? "/assets/kidsnote-ad-service-commits_en.png"
+                      : "/assets/kidsnote-ad-service-commits.png",
+                  caption: t(s.commitsImageCaption),
+                }}
+              />
+              <figcaption>
+                <strong>{t(s.commitsLabel)}</strong>
+                {t(s.commitsSummary)}
+              </figcaption>
+            </figure>
+            <figure>
+              <EvidenceImageButton
+                natural
+                image={{
+                  src: "/assets/linkedin-recommendation-kakao-kidsnote.png",
+                  caption: t(s.linkedInImageCaption),
+                }}
+              />
+              <figcaption>
+                <strong>{t(s.linkedInCardTitle)}</strong>
+                {t(s.linkedInQuote)}
+              </figcaption>
+            </figure>
           </div>
         </div>
 

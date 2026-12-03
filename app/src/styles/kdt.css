@@ -270,53 +270,6 @@
     border-radius: var(--radius-sm);
   }
 
-  .linkedin-quote {
-    margin: 16px 0 0;
-    padding: 12px 16px;
-    border-left: 3px solid var(--color-primary);
-    background: var(--color-parchment);
-    color: var(--color-ink-muted-80);
-    font-size: 14px;
-    line-height: 1.55;
-    border-radius: 0 6px 6px 0;
-  }
-  .linkedin-quote-text {
-    margin: 0;
-    font-style: italic;
-  }
-  .linkedin-quote-cite {
-    display: block;
-    margin-top: 8px;
-    font-style: normal;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--color-primary);
-  }
-
-  .evidence-summary {
-    margin: 16px 0 0;
-    padding: 12px 16px;
-    background: var(--color-parchment);
-    border-left: 3px solid var(--color-primary);
-    border-radius: 0 6px 6px 0;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--color-ink-muted-80);
-  }
-  .evidence-summary-tag {
-    display: block;
-    font-weight: 400;
-    color: var(--color-ink-muted-80);
-  }
-  .evidence-summary-clients {
-    display: block;
-    margin-top: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--color-primary);
-  }
 }
 
 @keyframes cohorts-reveal {

@@ -28,20 +28,31 @@ export function PublishingSection() {
           </h3>
           <p className="publishing-lead">{t(s.newsletterLead)}</p>
           <div className="publishing-newsletter">
-            <a
-              className="publishing-banner"
-              href={NEWSLETTER_SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/assets/ai-skills-for-everyone-banner.jpg"
-                alt={t(s.bannerAlt)}
-                width={1840}
-                height={855}
-                loading="lazy"
-              />
-            </a>
+            <div className="publishing-subscribe">
+              <a
+                className="publishing-banner"
+                href={NEWSLETTER_SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/assets/ai-skills-for-everyone-banner.jpg"
+                  alt={t(s.bannerAlt)}
+                  width={1840}
+                  height={855}
+                  loading="lazy"
+                />
+              </a>
+              <a
+                className="btn-pill-primary"
+                href={NEWSLETTER_SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="bi bi-linkedin" />
+                {t(s.subscribeButton)}
+              </a>
+            </div>
             <ul className="timeline">
               {t(NEWSLETTER_ISSUES).map((issue) => (
                 <li key={issue.date}>
@@ -50,17 +61,6 @@ export function PublishingSection() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="publishing-actions">
-            <a
-              className="btn-pill-primary"
-              href={NEWSLETTER_SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i className="bi bi-linkedin" />
-              {t(s.subscribeButton)}
-            </a>
           </div>
         </div>
 

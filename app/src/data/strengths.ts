@@ -33,7 +33,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
   ko: [
     {
       keyword: "Personalized Learning Specialist",
-      title: "학습자의 Human AX를 확실히 이끄는 교육 설계와 지도 노하우",
+      title: "학습자의 Human\u00a0AX를 확실히 이끄는 교육 설계와 지도 노하우",
       items: [
         {
           lead: "AI · 빅데이터 · 클라우드 최신 도구의 즉시\u00a0도입",
@@ -67,7 +67,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
               href: "#kdt-graduation",
             },
             {
-              text: "현직자: 기획 · AI · 클라우드 · 백엔드 실무 특강으로 **최고 수준의 만족도\u00a0달성**",
+              text: "현직자: 기획 · AI · 클라우드 · 백엔드 실무 교육, KT 과정 **만족도 강사\u00a05.0\u00a0·\u00a0강의\u00a04.83**",
               href: "#satisfaction-evidence",
             },
           ],
@@ -95,7 +95,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "클라우드 배포 · 운영 주도, 안정성과 효율성 극대화",
           subs: [
             {
-              text: "(주)키즈노트 광고시스템 리뉴얼 런칭 후 **2년간 개발 장애율 0%**",
+              text: "(주)키즈노트 광고시스템 리뉴얼 런칭 후 **2년간 개발 장애율\u00a00%**",
               href: "#project-kakao",
             },
           ],
@@ -134,7 +134,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "스타트업 조직 기술역량 및 전략 컨설팅",
           subs: [
             {
-              text: "중소벤처기업부 **「모두의 창업」 본선(2라운드) 진출팀** 기술멘토 — 조직 기술역량 진단, AI\u00a0Native 업무 체계와 제품 전략 수립 지원",
+              text: "중소벤처기업부 **「모두의 창업」 본선(2라운드) 진출팀** 기술멘토 — 조직 기술역량 진단, AI\u00a0Native 업무 체계와 제품 전략 수립\u00a0지원",
             },
           ],
         },
@@ -160,7 +160,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "K-12 ~ 대학생 ~ 현직 기술 전문가까지 전 수준 멘토링",
           subs: [
             {
-              text: "미국 인디애나주 초중고 교육, **퍼듀대학교 경영학과 객원\u00a0강의**(모듈형 로봇 기반 사업화 디자인\u00a0씽킹), 입직자 취업준비 · 진로 멘토링, 현직자 기술교육 전 영역",
+              text: "미국 인디애나주 초중고 교육, **퍼듀대학교 경영학과 객원\u00a0강의**(모듈형 로봇 기반 사업화 디자인\u00a0씽킹), 입직자 취업준비 · 진로 멘토링, 현직자 기술교육 전\u00a0영역",
               href: "#project-overseas",
             },
           ],
@@ -171,7 +171,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
   en: [
     {
       keyword: "Personalized Learning Specialist",
-      title: "Course design and coaching that carry learners through their own Human AX",
+      title: "Course design and coaching that carry learners through their own Human\u00a0AX",
       items: [
         {
           lead: "Immediate adoption of the latest AI, big-data, and cloud tools",
@@ -205,7 +205,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
               href: "#kdt-graduation",
             },
             {
-              text: "Working professionals: seminars on product planning, AI, cloud, and backend with **top\u2011tier satisfaction\u00a0scores**",
+              text: "Working professionals: hands\u2011on training in product planning, AI, cloud, and backend, rated **5.0 for instructor and 4.83 for course** at\u00a0KT",
               href: "#satisfaction-evidence",
             },
           ],
@@ -233,7 +233,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "Led cloud deployment and operations — maximizing both stability and efficiency",
           subs: [
             {
-              text: "After the Kidsnote ad-system relaunch — **zero engineering-side incidents for two years**",
+              text: "After the Kidsnote ad-system relaunch — **zero engineering-side incidents for two\u00a0years**",
               href: "#project-kakao",
             },
           ],
@@ -272,7 +272,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "Consulting on startup technical capability and strategy",
           subs: [
             {
-              text: "Technical mentor to a **team that reached the finals (Round\u00a02) of “Startup for All”**, a Ministry of SMEs and Startups program — assessing technical capability and supporting AI\u2011native workflows and product strategy",
+              text: "Technical mentor to a **team that reached the finals (Round\u00a02) of “Startup for All”**, a Ministry of SMEs and Startups program — assessing technical capability and supporting AI\u2011native workflows and product\u00a0strategy",
             },
           ],
         },
@@ -298,7 +298,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
           lead: "Mentoring at every level — from K-12 and university students to seasoned professionals",
           subs: [
             {
-              text: "K-12 schools in Indiana, USA · **guest lecture at Purdue University’s business school** (design thinking for commercialization with modular robots) · job-readiness and career mentoring for entry-level engineers · technical training for working professionals",
+              text: "K-12 schools in Indiana, USA · **guest lecture at Purdue University’s business school** (design thinking for commercialization with modular robots) · job-readiness and career mentoring for entry-level engineers · technical training for working\u00a0professionals",
               href: "#project-overseas",
             },
           ],

@@ -111,23 +111,22 @@ export const STRINGS = {
       ko: "차별화된 3가지 핵심 역량",
       en: "Three Defining Strengths",
     } satisfies Localized,
-    satisfactionCardTitle: {
-      ko: "기업 IT 실무자 교육 만족도",
-      en: "Satisfaction · enterprise IT training",
+    reliabilityTitle: {
+      ko: "키즈노트 광고 서비스 개발 · 운영",
+      en: "Kidsnote Ad Service — Development & Operations",
     } satisfies Localized,
-    satisfactionImageCaption: {
-      ko: "기업 IT 실무자 교육 만족도 그래프",
-      en: "Satisfaction-score chart · enterprise IT training",
+    reliabilityMessage: {
+      ko: "2년간 **1,607회의\u00a0커밋**으로 서비스를 가열차게 고도화하는 동안에도 **서비스\u00a0장애는\u00a00건**이었습니다.",
+      en: "Two years of relentless improvement, **1,607\u00a0commits** — and **zero service\u00a0incidents**.",
     } satisfies Localized,
-    satisfactionClients: {
-      ko: "— 하나금융그룹 · KT · LG헬로비전 · KOICA · 모두의연구소",
-      en: "— Hana Financial Group · KT · LG HelloVision · KOICA · Modulabs",
+    commitsLabel: {
+      ko: "커밋 기록 (2021.11 ~ 2023.11)",
+      en: "Commit history (Nov. 2021 — Nov. 2023)",
     } satisfies Localized,
-    satisfactionTag: {
-      ko: "기업 실무자 대상 강의에서 최고 수준의 만족도를 달성합니다.",
-      en: "Consistently top-tier satisfaction scores from enterprise practitioner audiences.",
+    commitsSummary: {
+      ko: "350일에 걸친 1,607회의\u00a0커밋",
+      en: "1,607 commits across 350\u00a0days",
     } satisfies Localized,
-
     linkedInCardTitle: {
       ko: "LinkedIn 동료 추천사 (2024)",
       en: "LinkedIn peer recommendation (2024)",
@@ -140,9 +139,32 @@ export const STRINGS = {
       ko: "“그가 감독하는 동안 발생한 서비스 장애는 0건이었습니다.”",
       en: "“Under his stewardship, the team recorded zero service incidents.”",
     } satisfies Localized,
-    linkedInQuoteCite: {
-      ko: "— 카카오 키즈노트 팀",
-      en: "— Kakao Kidsnote team",
+    commitsImageCaption: {
+      ko: "키즈노트 광고 서비스 커밋 기록 시각화 (2021.11 ~ 2023.11, 1,607회 · 350일)",
+      en: "Commit history of the Kidsnote ad service, visualized (Nov. 2021 — Nov. 2023, 1,607 commits on 350 days)",
+    } satisfies Localized,
+  },
+
+  reviews: {
+    title: {
+      ko: "재직자 교육 만족도와 후기",
+      en: "Training for Working Professionals — Scores & Reviews",
+    } satisfies Localized,
+    clientsLabel: {
+      ko: "주요 강의 대상",
+      en: "Organizations taught",
+    } satisfies Localized,
+    clients: {
+      ko: "하나금융그룹 · KT · KOICA · 모두의연구소",
+      en: "Hana Financial Group · KT · KOICA · Modulabs",
+    } satisfies Localized,
+    clientsGlobal: {
+      ko: "SDI\u00a0Innovations\u2060(US) · Almotahida\u00a0Education\u00a0Group\u2060(UAE)",
+      en: "SDI\u00a0Innovations\u2060(US) · Almotahida\u00a0Education\u00a0Group\u2060(UAE)",
+    } satisfies Localized,
+    note: {
+      ko: "모두의연구소 만족도와 추천 의향은 강사가 직접 진행한 수강생 설문 결과이며, 후기는 원문에서 발췌했습니다.",
+      en: "Modulabs scores come from a learner survey I ran myself. Reviews are excerpts translated from Korean.",
     } satisfies Localized,
   },
 
@@ -153,8 +175,8 @@ export const STRINGS = {
       en: "Proven Results",
     } satisfies Localized,
     subtitle: {
-      ko: "기업 IT 실무자 교육 만족도 · 동료 추천 · KDT 장기과정 실적으로 증명하는 결과.",
-      en: "Results proven through enterprise-training satisfaction, peer recommendations, and the KDT long-track program record.",
+      ko: "재직자 교육 만족도 · 동료 추천 · KDT 장기과정 실적으로 증명하는 결과.",
+      en: "Results proven through learner satisfaction, peer recommendations, and the KDT long-track program record.",
     } satisfies Localized,
     kdtResultsTitle: {
       ko: "KDT 장기과정 교육실적",
