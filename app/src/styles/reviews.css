@@ -60,6 +60,9 @@
     letter-spacing: -0.016em;
     color: var(--color-ink-muted-80);
   }
+  .review-scores b {
+    font-weight: inherit;
+  }
   .review-scores small {
     margin-left: 4px;
     font-size: 20px;
@@ -315,5 +318,30 @@
   }
   .review-originals li {
     width: auto !important;
+  }
+}
+
+/* Narrow cards: the two KT scores are stacked, with the figures lined up. */
+@media (max-width: 833px) {
+  .review-scores:not(.has-four) dd:has(em) {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 8px !important;
+    align-items: baseline;
+  }
+  .review-scores:not(.has-four) dd:has(em) > span {
+    display: contents;
+  }
+  .review-scores:not(.has-four) dd:has(em) em {
+    justify-self: end;
+    margin-right: 0 !important;
+  }
+  .review-scores:not(.has-four) dd:has(em) b {
+    justify-self: start;
+  }
+}
+@media (min-width: 641px) and (max-width: 833px) {
+  .review-scores:not(.has-four) {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

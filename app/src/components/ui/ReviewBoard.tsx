@@ -16,8 +16,10 @@ export function ReviewBoard({ scores, featured, themes }: ReviewBoardData) {
               {score.values.map(({ value, unit, name }) => (
                 <span key={name ?? value}>
                   {name ? <em>{name}</em> : null}
-                  {value}
-                  <small>{unit}</small>
+                  <b>
+                    {value}
+                    <small>{unit}</small>
+                  </b>
                 </span>
               ))}
             </dd>
