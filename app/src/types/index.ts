@@ -68,4 +68,4 @@ export type CareerRow = {
 };
 
 export type ProjectBandTone = "base" | "tone-2" | "tone-3";
-export type ProjectBandPhoto = "lecture" | "workshop" | "overseas" | "railway" | "mail" | "research" | "maker" | "starfield";
+export type ProjectBandPhoto = "lecture" | "workshop" | "overseas" | "techExchange" | "railway" | "mail" | "research" | "maker" | "starfield";

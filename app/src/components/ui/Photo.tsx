@@ -6,17 +6,21 @@ type PhotoProps = {
   /** Displayed width, as in the HTML `sizes` attribute. */
   sizes: string;
   className?: string;
+  /** Different picture for phones (734px and below). */
+  phone?: PhotoName;
 };
 
-/** Lazy-loaded photo that downloads only the size this screen needs. */
-export function Photo({ name, alt, sizes, className }: PhotoProps) {
-  const { width, height, widths } = PHOTOS[name];
-  const url = (w: number) => `/assets/${name}-${w}.webp`;
+const srcSetOf = (name: PhotoName) =>
+  PHOTOS[name].widths.map((w) => `/assets/${name}-${w}.webp ${w}w`).join(", ");
 
-  return (
+/** Lazy-loaded photo that downloads only the size this screen needs. */
+export function Photo({ name, alt, sizes, className, phone }: PhotoProps) {
+  const { width, height, widths } = PHOTOS[name];
+
+  const img = (
     <img
-      src={url(widths[widths.length - 1])}
-      srcSet={widths.map((w) => `${url(w)} ${w}w`).join(", ")}
+      src={`/assets/${name}-${widths[widths.length - 1]}.webp`}
+      srcSet={srcSetOf(name)}
       sizes={sizes}
       width={width}
       height={height}
@@ -25,5 +29,19 @@ export function Photo({ name, alt, sizes, className }: PhotoProps) {
       alt={alt}
       className={className}
     />
+  );
+  if (!phone) return img;
+
+  return (
+    <picture>
+      <source
+        media="(max-width: 734px)"
+        srcSet={srcSetOf(phone)}
+        sizes={sizes}
+        width={PHOTOS[phone].width}
+        height={PHOTOS[phone].height}
+      />
+      {img}
+    </picture>
   );
 }

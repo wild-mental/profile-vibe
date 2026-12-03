@@ -21,7 +21,7 @@ const PHOTOS = {
   "luxrobo-middle-east-edu-02.png": [480, 800, 1200],
   "luxrobo-middle-east-edu-03.png": [480, 800, 1200],
   "luxrobo-arduino-techexchange-01.png": [480, 701],
-  "luxrobo-arduino-techexchange-02.png": [480, 800, 1200],
+  "luxrobo-arduino-techexchange-02.png": [480, 800, 1200, 1702],
   "ai-skills-for-everyone-banner.jpg": [480, 960, 1440],
   "band-photo-kpc-sw-global.jpg": [800, 1200, 1600, 2200, 2880],
   "band-photo-hana-linux-training.jpeg": [800, 1200, 1600],
@@ -30,6 +30,8 @@ const PHOTOS = {
   "band-art-mail-wide.png": [1200, 1774],
   "band-art-research-wide.png": [1440, 2172],
   "band-art-maker-wide.png": [1440, 2172],
+  "band-art-mail-phone.png": [600, 887],
+  "band-art-research-phone.png": [800, 1254],
 };
 const SCREENSHOTS = [
   path.join(ASSETS, "linkedin-recommendation-kakao-kidsnote.png"),

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import {
   BarController,
   BarElement,
@@ -12,7 +12,7 @@ import {
   type TooltipItem,
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
-import { useChartScrollJacking } from "@/hooks/useChartScrollJacking";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { pick, useLang } from "@/i18n";
 import { KAKAO } from "@/i18n/projects";
 
@@ -70,12 +70,12 @@ function fmtRefValue(v: number, lang: Lang): string {
   if (lang === "ko") {
     return `${parseFloat((v / 100).toFixed(2))}억`;
   }
-  return `₩${parseFloat(v.toFixed(1))}M`;
+  return `₩${v.toFixed(0)}M`;
 }
 
+/** No unit: 43 figures share the width, and the subtitle states the unit. */
 function fmtBarLabel(v: number, lang: Lang): string {
-  if (lang === "ko") return `${(v / 100).toFixed(1)}억`;
-  return `₩${v.toFixed(0)}M`;
+  return lang === "ko" ? (v / 100).toFixed(1) : v.toFixed(0);
 }
 
 function buildLabels(lang: Lang): string[] {
@@ -107,12 +107,11 @@ function tooltipDateTitle(idx: number, lang: Lang): string {
 export function AdRevenueChart() {
   const { lang } = useLang();
 
-  const blockRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  useChartScrollJacking({ blockRef, trackRef, stickyRef, scrollerRef });
+  /**
+   * All 43 months always fit the card, without scrolling. Below 1024px the
+   * bars are too narrow for a figure each, so only the key ones are written.
+   */
+  const compact = useMediaQuery("(max-width: 1023px)");
 
   const labels = useMemo(() => buildLabels(lang), [lang]);
 
@@ -128,22 +127,27 @@ export function AdRevenueChart() {
         if (!meta?.data) return;
         const ctx = chart.ctx;
         ctx.save();
-        ctx.font = `600 10px ${FONT_STACK}`;
+        ctx.font = `600 ${compact ? 11 : lang === "ko" ? 10 : 9}px ${FONT_STACK}`;
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
         meta.data.forEach((bar, i) => {
           const v = VALUES[i];
           if (typeof v !== "number") return;
+          if (compact && v !== stats.tenureMax) return;
           const isTenure = i >= TENURE_START;
           ctx.fillStyle = isTenure
             ? "rgba(255, 255, 255, 0.92)"
             : "rgba(255, 255, 255, 0.5)";
-          ctx.fillText(fmtBarLabel(v, lang), bar.x, bar.y - 4);
+          ctx.fillText(
+            compact ? fmtRefValue(v, lang) : fmtBarLabel(v, lang),
+            bar.x,
+            bar.y - 4,
+          );
         });
         ctx.restore();
       },
     }),
-    [lang],
+    [lang, compact],
   );
 
   /** Plugin — paints 4 horizontal reference lines with labelled chips. */
@@ -168,6 +172,7 @@ export function AdRevenueChart() {
             text: RED_TEXT,
             label: `${KAKAO.refPreAvg[lang]} · ${fmtRefValue(stats.preAvg, lang)}`,
             above: true,
+            compact: true,
           },
           {
             v: stats.preMax,
@@ -182,6 +187,7 @@ export function AdRevenueChart() {
             text: BLUE_TEXT,
             label: `${KAKAO.refTenureAvg[lang]} · ${fmtRefValue(stats.tenureAvg, lang)}`,
             above: true,
+            compact: true,
           },
           {
             v: stats.tenureMax,
@@ -192,13 +198,14 @@ export function AdRevenueChart() {
           },
         ];
 
-        const LABEL_LEFT_PAD = 18;
+        const LABEL_LEFT_PAD = 8;
         const LABEL_BG_PAD_X = 7;
         const LABEL_BG_PAD_Y = 3;
 
         const ctx = chart.ctx;
         ctx.save();
         refs.forEach((r) => {
+          if (compact && !r.compact) return;
           const yPos = yScale.getPixelForValue(r.v);
           if (yPos < area.top - 4 || yPos > area.bottom + 4) return;
 
@@ -215,7 +222,12 @@ export function AdRevenueChart() {
           ctx.textAlign = "left";
           ctx.textBaseline = r.above ? "bottom" : "top";
           const xPos = area.left + LABEL_LEFT_PAD;
-          const yOff = r.above ? -6 : 6;
+          // Phones: the lower chip sits above the grey bars instead of on them.
+          const lift =
+            compact && r.v === stats.preAvg
+              ? yPos - yScale.getPixelForValue(stats.preMax)
+              : 0;
+          const yOff = r.above ? -6 - lift : 6;
 
           const textW = ctx.measureText(r.label).width;
           const chipX = xPos - LABEL_BG_PAD_X;
@@ -251,7 +263,7 @@ export function AdRevenueChart() {
         ctx.restore();
       },
     }),
-    [lang],
+    [lang, compact],
   );
 
   const data = useMemo(
@@ -274,15 +286,13 @@ export function AdRevenueChart() {
     [labels, datasetLabel],
   );
 
-  const yearMarker = lang === "ko" ? "년" : "Jan";
-
   const options = useMemo<ChartOptions<"bar">>(
     () => ({
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 600 },
-      layout: { padding: { top: 8, right: 8, bottom: 0, left: 0 } },
-      interaction: { mode: "nearest", intersect: true, axis: "x" },
+      layout: { padding: { top: 8, right: 0, bottom: 0, left: 0 } },
+      interaction: { mode: "nearest", intersect: false, axis: "x" },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -314,61 +324,36 @@ export function AdRevenueChart() {
         x: {
           grid: { display: false },
           ticks: {
-            color(ctx) {
-              const lbl = ctx.tick?.label;
-              return typeof lbl === "string" && lbl.indexOf(yearMarker) !== -1
-                ? "rgba(255,255,255,0.85)"
-                : "rgba(255,255,255,0.5)";
-            },
-            font(ctx) {
-              const lbl = ctx.tick?.label;
-              const isYear =
-                typeof lbl === "string" && lbl.indexOf(yearMarker) !== -1;
-              return {
-                family: "inherit",
-                size: isYear ? 11 : 10,
-                weight: isYear ? 600 : 400,
-              };
-            },
-            maxRotation: 55,
-            minRotation: 55,
+            color: "rgba(255,255,255,0.65)",
+            font: { family: "inherit", size: compact ? 11 : 10 },
+            maxRotation: 0,
             autoSkip: false,
+            // Month numbers, with the year once under January.
+            callback: (_, i) => {
+              const year =
+                i % 12 === 0 ? KAKAO.yearShort[lang](2020 + i / 12) : "";
+              return compact ? year : [String((i % 12) + 1), year];
+            },
           },
         },
         y: {
           position: "left",
           beginAtZero: true,
           min: 0,
-          max: 1320,
+          max: 1200,
           grid: { color: "rgba(255,255,255,0.08)", drawTicks: false },
           border: { display: false },
           ticks: {
             color: "rgba(255,255,255,0.45)",
             font: { family: "inherit", size: 11 },
-            padding: 10,
-            stepSize: 200,
-            callback: (val) => fmtAxis(val as number, lang),
-          },
-        },
-        y1: {
-          position: "right",
-          display: true,
-          beginAtZero: true,
-          min: 0,
-          max: 1320,
-          grid: { display: false, drawTicks: false },
-          border: { display: false },
-          ticks: {
-            color: "rgba(255,255,255,0.45)",
-            font: { family: "inherit", size: 11 },
-            padding: 10,
-            stepSize: 200,
+            padding: compact ? 6 : 10,
+            stepSize: compact ? 400 : 200,
             callback: (val) => fmtAxis(val as number, lang),
           },
         },
       },
     }),
-    [lang, tenureTag, yearMarker],
+    [lang, compact, tenureTag],
   );
 
   const ariaLabel =
@@ -377,7 +362,7 @@ export function AdRevenueChart() {
       : "Kidsnote ad-revenue bar chart, 2020–2023";
 
   return (
-    <div className="ad-revenue-block" ref={blockRef}>
+    <div className="ad-revenue-block">
       <header className="ad-revenue-header">
         <p className="ad-revenue-eyebrow">{KAKAO.chartEyebrow[lang]}</p>
         <h4 className="ad-revenue-title">{pick(KAKAO.chartTitle, lang)}</h4>
@@ -390,23 +375,15 @@ export function AdRevenueChart() {
         </p>
       </header>
 
-      <div className="ad-revenue-scroll-track" ref={trackRef}>
-        <div className="ad-revenue-sticky" ref={stickyRef}>
-          <div className="ad-revenue-scroller" ref={scrollerRef}>
-            <div className="ad-revenue-canvas-wrap">
-              <Bar
-                data={data}
-                options={options}
-                plugins={[barValueLabelsPlugin, referenceLinesPlugin]}
-                aria-label={ariaLabel}
-              />
-            </div>
-          </div>
-          <p className="ad-revenue-hint">
-            <span className="hint-desktop">{KAKAO.chartHintDesktop[lang]}</span>
-            <span className="hint-mobile">{KAKAO.chartHintMobile[lang]}</span>
-          </p>
-        </div>
+      <div className="ad-revenue-canvas-wrap">
+        {/* Plugins are only read on mount, so remount when they change. */}
+        <Bar
+          key={`${lang}-${compact}`}
+          data={data}
+          options={options}
+          plugins={[barValueLabelsPlugin, referenceLinesPlugin]}
+          aria-label={ariaLabel}
+        />
       </div>
     </div>
   );

@@ -38,8 +38,6 @@ export type KakaoCopy = Omit<SimpleProject, "bullets"> & {
   chartTitle: Localized;
   chartSubLead: Localized;
   chartSubTenureNote: Localized;
-  chartHintDesktop: Localized;
-  chartHintMobile: Localized;
   metricLabel: Localized;
   metricValue: Localized;
   bullets: Localized<readonly string[]>;
@@ -50,6 +48,7 @@ export type KakaoCopy = Omit<SimpleProject, "bullets"> & {
   refTenureMax: Localized;
   yAxisUnitSuffix: Localized;
   monthShort: Localized<readonly string[]>;
+  yearShort: Localized<(year: number) => string>;
   yearLabel: Localized<(year: number) => string>;
 };
 
@@ -245,18 +244,10 @@ export const KAKAO: KakaoCopy = {
     en: "Kidsnote ad revenue · 2020 — 2023",
   },
   chartSubLead: {
-    ko: "월별 매출 (단위 · 백만원) · 단독\u00a0책임\u00a0기간(21.09\u00a0~\u00a023.07)",
+    ko: "월별 매출 (단위 · 억원) · 단독\u00a0책임\u00a0기간(21.09\u00a0~\u00a023.07)",
     en: "Monthly revenue (KRW millions) · sole-ownership period: Sep. 2021 — Jul. 2023",
   },
   chartSubTenureNote: { ko: "표시", en: "marker" },
-  chartHintDesktop: {
-    ko: "↔ 마우스 휠을 굴리면 그래프가 좌우로 스크롤됩니다",
-    en: "↔ Scroll the wheel to pan the chart left ↔ right",
-  },
-  chartHintMobile: {
-    ko: "↕ 페이지를 내리면 그래프가 좌우로 펼쳐집니다",
-    en: "↕ Scroll the page to unfold the chart horizontally",
-  },
   metricLabel: {
     ko: "2년간 단독 책임개발 성과",
     en: "Outcome over 2 years as sole owner",
@@ -289,6 +280,10 @@ export const KAKAO: KakaoCopy = {
   monthShort: {
     ko: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"] as const,
     en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const,
+  },
+  yearShort: {
+    ko: (year: number) => `${year - 2000}년`,
+    en: (year: number) => `${year}`,
   },
   yearLabel: {
     ko: (year: number) => `${year - 2000}년 1월`,

@@ -34,9 +34,55 @@
   }
 
   /*
-   * Generated artwork. From tablet up, the comic sits in the bottom right
-   * corner and the text keeps clear of it (--scene is the width of the drawn
-   * part). On phones the drawn part becomes a strip under the text.
+   * M-08: the photo lies at the top of the band, so that the second person from
+   * the right (59.8% across, 30.7% down) shows in the free space beside the
+   * title. --face-y and --face-r are the distances of that face from the top and
+   * the right edge of the band. --spot keeps that person bright and the others
+   * dim. The photo is not faded out at the bottom; its width keeps the lower edge
+   * behind a gallery row.
+   */
+  .project-band .band-photo-top {
+    --w: 1700px;
+    --face-y: 190px;
+    --face-r: 240px;
+    --spot: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.32) 18% 46%,
+      #000 56% 63%,
+      rgb(0 0 0 / 0.38) 68%
+    );
+    inset: calc(var(--face-y) - 0.203 * var(--w))
+      calc(var(--face-r) - 0.402 * var(--w)) auto auto;
+    width: var(--w);
+    max-width: none;
+    height: auto;
+    filter: brightness(0.62) saturate(0.9);
+    opacity: 0.88;
+    mask-image: var(--spot);
+  }
+  @media (max-width: 1279px) {
+    .project-band .band-photo-top {
+      --w: clamp(1000px, 118vw, 1340px);
+      --face-r: 11vw;
+    }
+  }
+  @media (max-width: 734px) {
+    .project-band .band-photo-top {
+      --w: 1280px;
+      --face-y: 62px;
+      --face-r: 84px;
+      mask-image: var(--spot), linear-gradient(to bottom, #000 36%, rgb(0 0 0 / 0.4) 43%);
+      mask-composite: intersect;
+    }
+  }
+
+  /*
+   * Generated artwork. From tablet up, the comics sit bright in the bottom
+   * right corner and the text keeps clear of them (--scene is the width of the
+   * drawn part). On phones M-03 shows its drawn part right above the chart;
+   * the others lie dark behind the text, like the photos (M-04 and M-05 with a
+   * calm version of their own).
    */
   .project-band .band-art {
     object-position: right center;
@@ -54,15 +100,19 @@
     --scene: min(780px, 54vw);
     --fade: linear-gradient(to right, transparent 36%, #000 47%);
   }
-  .project-band .band-comic {
-    filter: none;
-    opacity: 1;
-  }
-  .project-band.art-mail .band-comic {
-    mask-image: linear-gradient(to bottom, transparent, #000 16%);
-  }
   @media (min-width: 735px) {
+    /* Lets the M-03 picture, which lives in the text flow, reach the corner. */
+    .project-band.art-railway .project-content {
+      position: static;
+    }
+    .project-band.art-railway .project-body > :not(.band-art) {
+      position: relative;
+      z-index: 1;
+    }
     .project-band .band-comic {
+      filter: none;
+      opacity: 1;
+      pointer-events: none;
       inset: auto 0 0 auto;
       width: var(--art);
       max-width: none;
@@ -74,51 +124,27 @@
       mask-composite: intersect;
     }
     .project-band.art-research .project-title,
-    .project-band.has-comic .project-body > :not(.ad-revenue-block) {
+    .project-band.has-comic .project-body > :not(.ad-revenue-block, .band-art) {
       max-width: min(
         620px,
         100vw - max(22px, 50vw - 528px) - var(--scene) - 20px
       );
     }
-    .project-band.has-comic .project-body > p:has(+ .ad-revenue-block) {
+    .project-band.has-comic.art-railway .project-body > p {
       max-width: none;
     }
   }
   @media (max-width: 734px) {
-    .project-band.has-comic {
-      flex-direction: column;
-      padding-bottom: 0 !important;
-    }
-    .project-band .band-comic {
+    .project-band.art-railway .band-comic {
       position: static;
-      order: 2;
+      display: block;
+      width: calc(100% + 44px);
+      max-width: none;
       height: auto;
       aspect-ratio: 1.38;
-    }
-    .project-band.art-mail .band-comic {
-      aspect-ratio: 0.86;
-    }
-    .project-band.art-research .band-comic {
-      aspect-ratio: 1.56;
-    }
-  }
-  @media (max-width: 1023px) {
-    .project-band.art-maker {
-      flex-direction: column;
-      padding-bottom: 0 !important;
-    }
-    .project-band.art-maker .band-art {
-      position: static;
-      order: 2;
-      height: auto;
-      aspect-ratio: 2.1;
-      filter: brightness(0.8);
+      margin: 0 -22px;
+      filter: none;
       opacity: 1;
-    }
-  }
-  @media (max-width: 734px) {
-    .project-band.art-maker .band-art {
-      aspect-ratio: 1.28;
     }
   }
 

@@ -12,7 +12,7 @@ import {
 } from "@/i18n/projects";
 import { renderInlineStrong } from "@/lib/renderInlineStrong";
 import { AdRevenueChart } from "./AdRevenueChart";
-import { ProjectBand } from "./ProjectBand";
+import { BandPhoto, ProjectBand } from "./ProjectBand";
 
 export function ProjectsList() {
   return (
@@ -121,7 +121,7 @@ function KakaoKidsnote() {
       org={t(KAKAO.org)}
       tone="tone-3"
       photo="railway"
-      hasChart
+      inlinePhoto
       title={
         <>
           {t(KAKAO.titleLine1)}
@@ -132,6 +132,7 @@ function KakaoKidsnote() {
     >
       <p>{t(KAKAO.lead)}</p>
 
+      <BandPhoto photo="railway" />
       <AdRevenueChart />
 
       <div className="metric-callout">
@@ -273,7 +274,7 @@ function LuxroboOverseas() {
       num={LUXROBO.num}
       org={t(LUXROBO.org)}
       tone="tone-3"
-      photo="overseas"
+      photo="techExchange"
       title={
         <>
           {t(LUXROBO.titleLine1)}

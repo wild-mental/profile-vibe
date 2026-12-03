@@ -9,7 +9,7 @@ export const PHOTOS = {
   "luxrobo-middle-east-edu-02": { width: 1907, height: 1242, widths: [480, 800, 1200] },
   "luxrobo-middle-east-edu-03": { width: 1729, height: 1500, widths: [480, 800, 1200] },
   "luxrobo-arduino-techexchange-01": { width: 701, height: 467, widths: [480, 701] },
-  "luxrobo-arduino-techexchange-02": { width: 1702, height: 1125, widths: [480, 800, 1200] },
+  "luxrobo-arduino-techexchange-02": { width: 1702, height: 1125, widths: [480, 800, 1200, 1702] },
   "ai-skills-for-everyone-banner": { width: 1840, height: 855, widths: [480, 960, 1440] },
   "band-photo-kpc-sw-global": { width: 2880, height: 2160, widths: [800, 1200, 1600, 2200, 2880] },
   "band-photo-hana-linux-training": { width: 1600, height: 1200, widths: [800, 1200, 1600] },
@@ -18,6 +18,8 @@ export const PHOTOS = {
   "band-art-mail-wide": { width: 1774, height: 887, widths: [1200, 1774] },
   "band-art-research-wide": { width: 2172, height: 724, widths: [1440, 2172] },
   "band-art-maker-wide": { width: 2172, height: 724, widths: [1440, 2172] },
+  "band-art-mail-phone": { width: 887, height: 1774, widths: [600, 887] },
+  "band-art-research-phone": { width: 1254, height: 1254, widths: [800, 1254] },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;
