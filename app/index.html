@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>박병준 | AI 기술 강사 · IT 전략 컨설턴트</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Hero photo: same srcset/sizes as HeroSection.tsx so it is fetched only once. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      imagesrcset="/assets/profile-byungjun-park-208.webp 208w, /assets/profile-byungjun-park-312.webp 312w, /assets/profile-byungjun-park-400.webp 400w, /assets/profile-byungjun-park-560.webp 560w, /assets/profile-byungjun-park-840.webp 840w"
+      imagesizes="(max-width: 640px) 104px, (max-width: 833px) 200px, 280px"
+    />
 
     <!-- Bootstrap Icons (font icons only — no Bootstrap CSS/JS in React build) -->
     <link

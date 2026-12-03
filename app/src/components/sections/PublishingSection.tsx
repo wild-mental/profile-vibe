@@ -57,7 +57,14 @@ export function PublishingSection() {
               {t(NEWSLETTER_ISSUES).map((issue) => (
                 <li key={issue.date}>
                   <span className="period">{issue.date}</span>
-                  <span className="title">{issue.title}</span>
+                  <a
+                    className="title"
+                    href={issue.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {issue.title} <i className="bi bi-box-arrow-up-right" />
+                  </a>
                 </li>
               ))}
             </ul>

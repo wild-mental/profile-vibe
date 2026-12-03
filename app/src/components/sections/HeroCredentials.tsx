@@ -16,14 +16,14 @@ export function HeroCredentials() {
       className="hero-credentials"
       aria-label={t(STRINGS.about.title)}
     >
-      <div className="hero-credentials-card">
+      <div className="hero-credentials-column">
         <h3>
           <i className="bi bi-mortarboard-fill" />
           {t(STRINGS.about.educationCardTitle)}
         </h3>
         <Timeline items={t(EDUCATION)} />
       </div>
-      <div className="hero-credentials-card">
+      <div className="hero-credentials-column">
         <h3>
           <i className="bi bi-patch-check-fill" />
           {t(STRINGS.about.certCardTitle)}

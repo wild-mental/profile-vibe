@@ -111,20 +111,32 @@
   .hero-credentials {
     grid-column: 1 / -1;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 12px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-hairline);
     scroll-margin-top: 72px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 32px 64px;
     text-align: left;
   }
-  .hero-credentials-card {
-    background: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    padding: 22px 24px;
+  /* Borderless columns, aligned with the photo and text above. */
+  .hero-credentials-column .timeline li {
+    padding-bottom: 16px;
   }
-  .hero-credentials-card h3 {
+  .hero-credentials-column .timeline li:last-child {
+    padding-bottom: 0;
+  }
+  /* Issuer reads like the school line so both columns share one rhythm. */
+  .hero-credentials-column .timeline .badge-issuer {
+    display: block;
+    margin: 2px 0 0;
+    padding: 0;
+    font-size: 14px;
+    letter-spacing: -0.016em;
+    background: none;
+  }
+  .hero-credentials-column h3 {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -134,7 +146,7 @@
     letter-spacing: -0.016em;
     color: var(--color-ink);
   }
-  .hero-credentials-card h3 i {
+  .hero-credentials-column h3 i {
     color: var(--color-primary);
     font-size: 18px;
   }

@@ -31,7 +31,7 @@ export const STRINGS = {
   nav: {
     about: { ko: "소개", en: "About" } satisfies Localized,
     strengths: { ko: "핵심 역량", en: "Strengths" } satisfies Localized,
-    kdt: { ko: "성과 증명", en: "Proven Results" } satisfies Localized,
+    kdt: { ko: "성과 소개", en: "Results" } satisfies Localized,
     teaching: { ko: "강의 경력", en: "Teaching" } satisfies Localized,
     missionCritical: {
       ko: "Mission Critical",
@@ -165,8 +165,8 @@ export const STRINGS = {
   kdt: {
     eyebrow: { ko: "Track Record", en: "Track Record" } satisfies Localized,
     title: {
-      ko: "성과 증명",
-      en: "Proven Results",
+      ko: "교육 & 기술 성과 소개",
+      en: "Teaching & Engineering Results",
     } satisfies Localized,
     subtitle: {
       ko: "재직자 교육 만족도 · 동료 추천 · KDT 장기과정 실적으로 증명하는 결과.",
@@ -408,7 +408,7 @@ export const STRINGS = {
     profileTitle: { ko: "Profile", en: "Profile" } satisfies Localized,
     profileAbout: { ko: "소개", en: "About" } satisfies Localized,
     profileStrengths: { ko: "핵심 역량", en: "Core Strengths" } satisfies Localized,
-    profileKdt: { ko: "성과 증명", en: "Proven Results" } satisfies Localized,
+    profileKdt: { ko: "성과 소개", en: "Results" } satisfies Localized,
     trackRecordTitle: { ko: "Track Record", en: "Track Record" } satisfies Localized,
     trackTeaching: { ko: "강의 경력", en: "Teaching" } satisfies Localized,
     trackCareer: { ko: "현업 경력", en: "Work Experience" } satisfies Localized,

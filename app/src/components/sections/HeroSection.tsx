@@ -8,6 +8,11 @@ import {
 } from "@/data/nav";
 import { HeroCredentials } from "./HeroCredentials";
 
+/** Square WebP crops; `sizes` below mirrors the photo widths in hero.css. */
+const PHOTO_SRCSET = [208, 312, 400, 560, 840]
+  .map((w) => `/assets/profile-byungjun-park-${w}.webp ${w}w`)
+  .join(", ");
+
 export function HeroSection() {
   const t = useT();
   const { lang } = useLang();
@@ -17,7 +22,12 @@ export function HeroSection() {
       <div className="hero-grid">
         <div className="hero-photo">
           <img
-            src="/assets/profile-byungjun-park.png"
+            src="/assets/profile-byungjun-park-560.webp"
+            srcSet={PHOTO_SRCSET}
+            sizes="(max-width: 640px) 104px, (max-width: 833px) 200px, 280px"
+            width={560}
+            height={560}
+            fetchPriority="high"
             alt={t(STRINGS.hero.profilePhotoAlt)}
             className="profile-photo"
           />

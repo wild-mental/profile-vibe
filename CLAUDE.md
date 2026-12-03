@@ -29,13 +29,14 @@
 - 공식 헤드라인: **AI Technical Instructor & IT Strategy Consultant** / 한글 **AI 기술 강사 · IT 전략 컨설턴트**. LinkedIn 헤드라인과 같은 문구를 유지한다.
 - 히어로 eyebrow · 탭 제목(`brand.documentTitle`, `index.html`) · 푸터(`brand.nameFooter`)는 전체 문구를 쓴다.
 - 상단 내비게이션(`brand.name`)은 `nowrap`이라 축약형만 쓴다: `박병준 · AI & IT 컨설턴트` / `Byungjun Park · AI & IT Consultant` (기존 문구 유지 — 2026-10-22 사용자 재결정).
-- 히어로의 교육 사항·자격 사항 카드(`HeroCredentials.tsx`, `#about`)는 항상 펼쳐 둔다. 숨김형 버튼으로 되돌리지 않는다(2026-12-03 사용자 결정).
+- 히어로의 교육 사항·자격 사항(`HeroCredentials.tsx`, `#about`)은 카드 테두리 없이 항상 펼쳐 둔다. 숨김형 버튼으로 되돌리지 않는다(2026-12-03 사용자 결정).
 
 ## 반응형 · 줄바꿈 규칙
 
 (2026-12-03 사용자 결정)
 
 - 히어로: 태블릿(641~833px)은 PC처럼 사진(200px)과 글을 나란히, 모바일(640px 이하)은 작은 사진(104px) 옆에 직함 · 이름을 두고 나머지는 왼쪽 정렬로 아래에 둔다. 연락처 4개는 2×2, 430px 이하에서는 한 줄에 하나씩.
+- 프로필 사진은 `profile-byungjun-park-{208,312,400,560,840}.webp` 중 화면에 맞는 것만 받는다. 사진을 바꾸면 다섯 크기를 모두 다시 만들고, 표시 크기를 바꾸면 `HeroSection.tsx`와 `index.html`의 `sizes`를 함께 고친다. 원본 PNG는 보관용이며 화면에서 쓰지 않는다.
 - 한국어는 단어 중간에서 끊지 않는다(`base.css`의 `word-break: keep-all`). 제목은 `text-wrap: balance`, 본문은 `pretty`.
 - `·` `—` `+` `→` `~`가 줄 맨 앞에 오지 않도록 `t()`가 자동으로 앞 단어에 붙인다(`i18n/glueSeparators.ts`). 데이터에는 평소처럼 띄어 쓰면 된다. 꼭 붙어야 하는 낱말은 `\u00a0`로 잇는다. 강의 · 경력 표의 괄호 설명은 `PhraseText`가 통째로 다음 줄로 넘긴다.
 - 734px 이하에서 비교표(강의 · 경력 · 커리큘럼)는 행을 카드처럼 쌓는다.
@@ -81,7 +82,7 @@
 (결정 근거: `docs/grip/GRIP_REGISTER.md` T4)
 
 - 위치: Mission Critical 다음, 프로젝트 바로 위 (`#publishing`). 내비 라벨 `발행` / `Publishing`.
-- 데이터: `app/src/data/publishing.ts` — 뉴스레터 회차는 오래된 순(위→아래 오름차순)으로 두고 새 회차는 배열 끝에 추가(날짜는 한국 시간 기준, LinkedIn 목록의 날짜는 하루 이르게 보일 수 있음), 구독 링크는 `NEWSLETTER_SUBSCRIBE_URL`.
+- 데이터: `app/src/data/publishing.ts` — 뉴스레터 회차는 오래된 순(위→아래 오름차순)으로 두고 새 회차는 배열 끝에 추가하고 글 주소도 `NEWSLETTER_ARTICLES` 끝에 추가(날짜는 한국 시간 기준, LinkedIn 목록의 날짜는 하루 이르게 보일 수 있음), 구독 링크는 `NEWSLETTER_SUBSCRIBE_URL`.
 - 뉴스레터 카드 배너(회차 타임라인 왼쪽, 834px 미만에서는 위로 쌓임): `assets/ai-skills-for-everyone-banner.jpg` (1840×855, 원본 PNG를 JPEG 82%로 압축). 배너는 구독 링크로 연결되고, 구독 버튼은 배너 바로 아래에 둔다.
 - 스킬셋 제목: "에이전틱 엔지니어링 / 문제해결 종합 스킬셋 정립 및 발행". 원천 목록은 `wild-mental/AI-Skills-for-Everyone/02_wild-mental-skills`.
 - **제외 스킬**: `aztks-review`, `grill-it`, `notion-*` 계열, `profile-sum`(T13 — 문서·커리어 카드 제거). 나머지는 종류별 4그룹(작업 기준·문제해결 / 프로덕트 기획·지표 / 개발 협업·운영 하네스 / 수업 소통·학습 지원)에 3개씩 총 12개를 2×2 카드로 넣고, 부제는 "10+ 핵심 스킬 공개"로 표기하며, 각 스킬은 공개 개별 저장소(`github.com/wild-mental/<repo>`)로 링크한다. 수업용 스킬은 5종 중 `ask-wild`·`review-wild`·`submit-wild`만 대표로 싣고 `wild-ax-class-skills` 안의 각 스킬 폴더로 링크한다.

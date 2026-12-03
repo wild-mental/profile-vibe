@@ -6,7 +6,7 @@ import { KdtResults } from "./KdtResults";
 import { LearnerReviews } from "./LearnerReviews";
 
 /**
- * "성과 증명 / Proven Results" — consolidates three evidence blocks:
+ * "교육 & 기술 성과 소개 / Teaching & Engineering Results" — consolidates three evidence blocks:
  *  1. scores and reviews from training for working professionals,
  *  2. one reliability message backed by commit history and a peer recommendation,
  *  3. the KDT long-track program record.

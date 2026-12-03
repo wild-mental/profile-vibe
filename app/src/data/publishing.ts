@@ -3,22 +3,71 @@ import type { Localized } from "@/i18n";
 export const NEWSLETTER_SUBSCRIBE_URL =
   "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7481019879278411776";
 
+/** Article links, oldest first; append one per new issue. */
+const NEWSLETTER_ARTICLES = [
+  "https://www.linkedin.com/pulse/ai에게-당신과-함께하기-위한-사회화를-시켜보세요-byungjun-park-wkobc/",
+  "https://www.linkedin.com/pulse/ai-에이전트에-자신있게-명령하기-위한-기본기-byungjun-park-tsczc/",
+  "https://www.linkedin.com/pulse/ai에게-내-사고의-운전대를-넘기지-않는-법-byungjun-park-ux4xc/",
+  "https://www.linkedin.com/pulse/ai-시대-인간의-작업-오너십은-무엇이고-어떻게-지킬-수-있을까-byungjun-park-xnqoc/",
+  "https://www.linkedin.com/pulse/어디로-튈지-모르는-ai-자율성-원하는-방향으로만-극대화하려면-byungjun-park-rbnac/",
+] as const;
+
 export const NEWSLETTER_ISSUES: Localized<
-  readonly { date: string; title: string }[]
+  readonly { date: string; title: string; href: string }[]
 > = {
   ko: [
-    { date: "2026.07.10", title: "AI에게 당신과 함께하기 위한 '사회화'를 시켜보세요" },
-    { date: "2026.07.26", title: "AI 에이전트에 자신있게 명령하기 위한 기본기" },
-    { date: "2026.08.15", title: "AI에게 내 사고의 운전대를 넘기지\u00a0않는\u00a0법" },
-    { date: "2026.10.22", title: "AI 시대, 인간의 작업 오너십은 무엇이고 어떻게 지킬 수 있을까?" },
-    { date: "2026.11.07", title: "어디로 튈지 모르는 AI 자율성, 원하는 방향으로만 극대화하려면?" },
+    {
+      date: "2026.07.10",
+      title: "AI에게 당신과 함께하기 위한 '사회화'를 시켜보세요",
+      href: NEWSLETTER_ARTICLES[0],
+    },
+    {
+      date: "2026.07.26",
+      title: "AI 에이전트에 자신있게 명령하기 위한 기본기",
+      href: NEWSLETTER_ARTICLES[1],
+    },
+    {
+      date: "2026.08.15",
+      title: "AI에게 내 사고의 운전대를 넘기지\u00a0않는\u00a0법",
+      href: NEWSLETTER_ARTICLES[2],
+    },
+    {
+      date: "2026.10.22",
+      title: "AI 시대, 인간의 작업 오너십은 무엇이고 어떻게 지킬 수 있을까?",
+      href: NEWSLETTER_ARTICLES[3],
+    },
+    {
+      date: "2026.11.07",
+      title: "어디로 튈지 모르는 AI 자율성, 원하는 방향으로만 극대화하려면?",
+      href: NEWSLETTER_ARTICLES[4],
+    },
   ] as const,
   en: [
-    { date: "Jul. 10, 2026", title: "Give your AI the “socialization” it needs to work with you" },
-    { date: "Jul. 26, 2026", title: "The fundamentals of commanding AI agents with confidence" },
-    { date: "Aug. 15, 2026", title: "How to keep your hands on the wheel of your own thinking" },
-    { date: "Oct. 22, 2026", title: "Work ownership in the AI era — what it is and how to keep it" },
-    { date: "Nov. 7, 2026", title: "AI autonomy can veer anywhere — how to maximize it only in the direction you want" },
+    {
+      date: "Jul. 10, 2026",
+      title: "Give your AI the “socialization” it needs to work with you",
+      href: NEWSLETTER_ARTICLES[0],
+    },
+    {
+      date: "Jul. 26, 2026",
+      title: "The fundamentals of commanding AI agents with confidence",
+      href: NEWSLETTER_ARTICLES[1],
+    },
+    {
+      date: "Aug. 15, 2026",
+      title: "How to keep your hands on the wheel of your own thinking",
+      href: NEWSLETTER_ARTICLES[2],
+    },
+    {
+      date: "Oct. 22, 2026",
+      title: "Work ownership in the AI era — what it is and how to keep it",
+      href: NEWSLETTER_ARTICLES[3],
+    },
+    {
+      date: "Nov. 7, 2026",
+      title: "AI autonomy can veer anywhere — how to maximize it only in the direction you want",
+      href: NEWSLETTER_ARTICLES[4],
+    },
   ] as const,
 };
 

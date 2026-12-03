@@ -26,6 +26,17 @@
     width: 100%;
     height: auto;
   }
+  .publishing-newsletter a.title {
+    text-decoration: none;
+  }
+  .publishing-newsletter a.title i {
+    margin-left: 2px;
+    font-size: 13px;
+    color: var(--color-primary);
+  }
+  .publishing-newsletter a.title:hover {
+    color: var(--color-primary);
+  }
   .publishing-lead {
     font-size: 15px;
     color: var(--color-ink-muted-80);
