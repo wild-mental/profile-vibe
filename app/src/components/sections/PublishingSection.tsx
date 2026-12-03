@@ -64,7 +64,7 @@ export function PublishingSection() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div id="skills" className="mt-12 scroll-mt-[92px]">
           <h3 className="publishing-skills-title">{t(s.skillsTitle)}</h3>
           <p className="publishing-skills-sub">{t(s.skillsSub)}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

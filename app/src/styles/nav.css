@@ -58,7 +58,7 @@
     line-height: 1;
     letter-spacing: -0.01em;
     text-decoration: none;
-    padding: 8px 12px;
+    padding: 8px;
     white-space: nowrap;
   }
   .global-nav .nav-link-item:hover {

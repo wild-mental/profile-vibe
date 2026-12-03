@@ -42,7 +42,7 @@ export const CAREER_ROWS: Localized<readonly CareerRow[]> = {
     {
       company: "한국생산성본부",
       period: "2020.02 ~ 2020.09",
-      role: "연구원",
+      role: "컨설턴트",
       job: "SW기업 해외시장개척 지원",
     },
     {
@@ -98,7 +98,7 @@ export const CAREER_ROWS: Localized<readonly CareerRow[]> = {
     {
       company: "Korea Productivity Center",
       period: "Feb. 2020 — Sep. 2020",
-      role: "Researcher",
+      role: "Consultant",
       job: "Global market expansion support for Korean SW companies",
     },
     {

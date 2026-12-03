@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useT } from "@/i18n";
 import {
   AXIA,
@@ -10,6 +9,7 @@ import {
   LUXROBO,
   SRI_LANKA,
 } from "@/i18n/projects";
+import { renderInlineStrong } from "@/lib/renderInlineStrong";
 import { AdRevenueChart } from "./AdRevenueChart";
 import { ProjectBand } from "./ProjectBand";
 
@@ -209,6 +209,7 @@ function KpcGlobal() {
 
   return (
     <ProjectBand
+      id="project-kpc"
       num={KPC.num}
       org={t(KPC.org)}
       photo="overseas"
@@ -327,17 +328,5 @@ function BulletList({ items }: { items: readonly string[] }) {
         <li key={item}>{renderInlineStrong(item)}</li>
       ))}
     </ul>
-  );
-}
-
-/**
- * Tiny formatter that turns `**foo**` segments in localized strings into
- * `<strong>` elements. Lets us keep bullet copy in a JSON-ish dictionary
- * while still emphasising key numbers (e.g. "3M notifications per minute").
- */
-function renderInlineStrong(text: string): ReactNode {
-  const parts = text.split(/\*\*([^*]+)\*\*/g);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? <strong key={idx}>{part}</strong> : part,
   );
 }

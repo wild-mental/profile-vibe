@@ -9,6 +9,12 @@
     gap: 10px;
     margin-top: 4px;
   }
+  /* Wider than the header text so the three keywords share one row. */
+  @media (min-width: 834px) {
+    .strengths-pills {
+      margin-inline: -60px;
+    }
+  }
   .strengths-pill {
     display: inline-block;
     font-size: 14px;
@@ -93,6 +99,9 @@
     line-height: 1.47;
     margin-top: 2px;
   }
+  .highlight-card .sub-line + .sub-line {
+    margin-top: 6px;
+  }
   .highlight-card .sub-line strong {
     font-weight: 600;
     color: var(--color-ink);
@@ -131,5 +140,10 @@
     border-radius: var(--radius-pill);
     margin: 4px 4px 4px 0;
     border: 1px solid var(--color-hairline);
+  }
+  .stack-chip.is-skill {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: var(--color-canvas);
   }
 }

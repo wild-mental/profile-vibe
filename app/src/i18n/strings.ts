@@ -33,9 +33,12 @@ export const STRINGS = {
     strengths: { ko: "핵심 역량", en: "Strengths" } satisfies Localized,
     kdt: { ko: "성과 증명", en: "Proven Results" } satisfies Localized,
     teaching: { ko: "강의 경력", en: "Teaching" } satisfies Localized,
+    missionCritical: {
+      ko: "Mission Critical",
+      en: "Mission Critical",
+    } satisfies Localized,
     career: { ko: "현업 경력", en: "Career" } satisfies Localized,
     publishing: { ko: "발행", en: "Publishing" } satisfies Localized,
-    fintech: { ko: "Fintech AX", en: "Fintech AX" } satisfies Localized,
     projects: { ko: "프로젝트", en: "Projects" } satisfies Localized,
     contact: { ko: "Contact", en: "Contact" } satisfies Localized,
     linkedin: { ko: "LinkedIn", en: "LinkedIn" } satisfies Localized,
@@ -108,119 +111,6 @@ export const STRINGS = {
       ko: "차별화된 3가지 핵심 역량",
       en: "Three Defining Strengths",
     } satisfies Localized,
-    subtitleItems: {
-      ko: [
-        "최신 트렌드 인사이트 전달",
-        "학습자 맞춤 교육 & 진로 컨설팅",
-        "AI & IT Engineering Excellence",
-      ],
-      en: [
-        "Latest-Trend Insight Delivery",
-        "Learner-Centered Teaching & Career Consulting",
-        "AI & IT Engineering Excellence",
-      ],
-    } satisfies Localized<readonly string[]>,
-
-    // Card 1
-    card1Title: {
-      ko: "급변하는 기술 생태계를 뉴스 속도로 업데이트하는 교육",
-      en: "Teaching that tracks a fast-moving tech ecosystem at the speed of news",
-    } satisfies Localized,
-    card1Item1Lead: {
-      ko: "AI · 빅데이터 · 클라우드 최신 도구의 즉시 도입",
-      en: "Immediate adoption of the latest AI, big-data, and cloud tooling",
-    } satisfies Localized,
-    card1Item1SubPrefix: {
-      ko: "진행 중인 교육과정에 트렌드를 곧바로 반영하는 ",
-      en: "Curricula are continuously refreshed with current industry trends, delivering ",
-    } satisfies Localized,
-    card1Item1SubStrong: {
-      ko: "뉴스 레벨의 최신 교육",
-      en: "news-cycle-level relevance",
-    } satisfies Localized,
-    card1Item1SubTail: { ko: "", en: "" } satisfies Localized,
-    card1Item2Lead: {
-      ko: "교육 현장 ↔ 기술 실무의 가교 역할",
-      en: "A bridge between the classroom and real-world engineering",
-    } satisfies Localized,
-    card1Item2Sub: {
-      ko: "현업 엔지니어링 솔루션을 그대로 다루는 실무형 교육자료와 현장 니즈를 실시간 반영",
-      en: "Hands-on materials built around production engineering solutions — continuously updated as the field evolves.",
-    } satisfies Localized,
-
-    // Card 2
-    card2Title: {
-      ko: "수료율 100%의 학습자 맞춤, 미래기술 + 실전기술 융합 교육",
-      en: "Learner-centered teaching that fuses emerging and practical tech — with a 100% graduation rate",
-    } satisfies Localized,
-    card2Item1Lead: {
-      ko: "복잡한 개념의 명확한 전달, 맞춤형 성장 경로 설계",
-      en: "Clear delivery of complex concepts and individually tailored growth paths",
-    } satisfies Localized,
-    card2Item1SubPrefix: {
-      ko: "2024 & 2025년 KDT 장기과정 ",
-      en: "2024 & 2025 KDT long-track program — ",
-    } satisfies Localized,
-    card2Item1SubStrong: {
-      ko: "2기수 연속 100% 수료",
-      en: "100% graduation, two cohorts in a row",
-    } satisfies Localized,
-    card2Item2Lead: {
-      ko: "실습 중심 기획 · AI · 클라우드 · 백엔드 교육 직접 설계",
-      en: "Hands-on curriculum design across product planning, AI, cloud, and backend engineering",
-    } satisfies Localized,
-    card2Item2SubPrefix: {
-      ko: "기업 IT 실무자 교육의 현장 중심 니즈를 완벽히 반영한 특강으로 ",
-      en: "Special seminars precisely aligned with the on-the-job needs of enterprise IT practitioners, achieving ",
-    } satisfies Localized,
-    card2Item2SubStrong: {
-      ko: "최고 수준의 만족도\u00a0달성",
-      en: "top-tier satisfaction scores",
-    } satisfies Localized,
-    card2Item3Lead: {
-      ko: "K-12 ~ 대학생 ~ 현직 기술 전문가까지 전 수준 멘토링",
-      en: "Mentoring at every level — from K-12 and university students through to seasoned industry professionals",
-    } satisfies Localized,
-    card2Item3Sub: {
-      ko: "미국 인디애나주 초중고 · 퍼듀대학교, 입직자 취업준비 · 진로 멘토링, 현직자 기술교육 전\u00a0영역",
-      en: "K-12 schools in Indiana, USA · Purdue University · job-readiness and career mentoring for entry-level engineers · advanced technical training for working professionals.",
-    } satisfies Localized,
-
-    // Card 3
-    card3Title: {
-      ko: "확장성과 안정성 설계 기술력으로 장애율 0%의 엔지니어링",
-      en: "Engineering built for scale and stability — with a zero-incident operating record",
-    } satisfies Localized,
-    card3Item1Lead: {
-      ko: "확장 가능한 시스템 설계 · 구현 실무 경험",
-      en: "Hands-on design and implementation of large-scale, high-throughput systems",
-    } satisfies Localized,
-    card3Item1SubStrong: { ko: "DAU 300만+", en: "DAU 3M+" } satisfies Localized,
-    card3Item1SubTail: {
-      ko: " 코인거래소 실시간 알림 시스템 & 광고 시스템에서 대량 트래픽 제어",
-      en: " — high-volume traffic managed across a crypto-exchange real-time notification platform and an advertising system.",
-    } satisfies Localized,
-    card3Item2Lead: {
-      ko: "클라우드 배포 · 운영 주도, 안정성과 효율성 극대화",
-      en: "Led cloud deployment and operations — maximizing both stability and efficiency",
-    } satisfies Localized,
-    card3Item2SubPrefix: {
-      ko: "(주)키즈노트 광고시스템 리뉴얼 런칭 후 ",
-      en: "After the Kidsnote ad-system relaunch — ",
-    } satisfies Localized,
-    card3Item2SubStrong: {
-      ko: "2년간 개발 장애율 0%",
-      en: "zero engineering-side incidents for two consecutive years",
-    } satisfies Localized,
-    card3Item3Lead: {
-      ko: "데이터 파이프라인 최적화 · 분산 아키텍처 설계",
-      en: "Optimization of data pipelines and design of distributed architectures",
-    } satisfies Localized,
-    card3Item3Sub: {
-      ko: "MSA 시스템 설계 · 구축, Kafka 기반 이벤트 스트리밍 및 재직자 직무 교육",
-      en: "Design and build-out of MSA systems and Kafka-based event streaming — also delivered as in-service training for working engineers.",
-    } satisfies Localized,
-
     satisfactionCardTitle: {
       ko: "기업 IT 실무자 교육 만족도",
       en: "Satisfaction · enterprise IT training",
@@ -336,81 +226,92 @@ export const STRINGS = {
     present: { ko: "현재", en: "Present" } satisfies Localized,
   },
 
-  fintech: {
-    eyebrow: { ko: "Fintech × AX", en: "Fintech × AX" } satisfies Localized,
+  missionCritical: {
+    eyebrow: {
+      ko: "Mission Critical × AX",
+      en: "Mission Critical × AX",
+    } satisfies Localized,
     title: {
-      ko: "금융 특화 AX · PM 역량",
-      en: "Fintech & Financial AX",
+      ko: "Mission Critical 도메인에 대한 AX & PM 역량 교육 수행",
+      en: "AX & PM Training for Mission-Critical Domains",
     } satisfies Localized,
     subtitle: {
-      ko: "전통 금융 인프라에 대한 높은 이해와 가상자산 · 핀테크 실무를 바탕으로, 규제 · 보안 · 신뢰성을 충족하는 AI 전환(AX) 프로덕트 기획과 아키텍처 설계를 리드합니다.",
-      en: "Built on deep traditional-finance infrastructure knowledge and hands-on crypto/fintech experience — I lead AX product strategy and architecture that meets compliance, security, and reliability requirements.",
+      ko: "금융 및 대규모 플랫폼에서 요구되는 수준높은 규제 · 보안 · 신뢰성을 만족시키는 엔지니어링 실무 경험을 바탕으로 Mission\u00a0Critical 도메인을 위한 소프트웨어 개발, AI\u00a0전환\u2060(AX) 기획과 PM\u00a0역량을 교육합니다.",
+      en: "Training in software development, AI transformation (AX) planning, and product management for mission-critical domains — grounded in hands-on engineering that meets the high compliance, security, and reliability standards of finance and large-scale platforms.",
     } satisfies Localized,
 
-    // Card 1 — domain depth
+    // Card 1 — domain experience
     card1Title: {
-      ko: "전통 금융 + 가상자산을 아우르는 도메인 실무 깊이",
-      en: "Domain depth spanning traditional finance and digital assets",
+      ko: "금융 · 가상자산 도메인의 실무 이해",
+      en: "Working knowledge of finance and digital assets",
     } satisfies Localized,
     card1Item1Lead: {
-      ko: "하나금융그룹 현직자 대상 인프라 아키텍처 가이드",
-      en: "Infrastructure-architecture guidance for Hana Financial Group practitioners",
+      ko: "하나금융그룹 현직자 대상 클라우드 아키텍처 교육",
+      en: "Cloud-architecture training for Hana Financial Group practitioners",
     } satisfies Localized,
     card1Item1Sub: {
-      ko: "MSA · EKS 클라우드 현대화 컨설팅 — 폐쇄망 · 망분리 규제 샌드박스와 금융 데이터 보안 가이드라인 컨텍스트 보유",
-      en: "MSA · EKS cloud-modernization consulting — well-versed in closed networks, network-separation regulatory sandboxes, and financial-data security guidelines",
+      ko: "MSA · EKS 기반 서비스 설계와 운영 — 폐쇄망 · 망분리 환경과 금융 데이터 보안 기준에 대한 이해를 바탕으로 진행",
+      en: "Service design and operations on MSA · EKS — informed by closed networks, network separation, and financial-data security guidelines",
     } satisfies Localized,
     card1Item2Lead: {
-      ko: "가상자산 플랫폼 대용량 트래픽 · 보안 인증 대응",
-      en: "High-volume traffic and security certification on a digital-asset platform",
+      ko: "가상자산 거래소의 대용량 트래픽 · 보안 인증 대응",
+      en: "High-volume traffic and security certification at a digital-asset exchange",
     } satisfies Localized,
     card1Item2Sub: {
-      ko: "거래소 실시간성 보장을 위한 **분당 300만 건** 알림 분산 처리 아키텍처 설계 · **ISMS-P** 인증 개발 프로토콜 리드",
-      en: "Designed a distributed alerting architecture handling **3M messages/min** to guarantee the exchange's real-time performance · led the development protocol for **ISMS-P** certification",
+      ko: "**분당 300만 건** 알림 분산 처리 아키텍처 설계 · **ISMS-P** 인증 개발 프로토콜 리드",
+      en: "Designed a distributed alerting architecture handling **3M messages/min** · led the development protocol for **ISMS-P** certification",
     } satisfies Localized,
 
     // Card 2 — data-driven PM
     card2Title: {
-      ko: "지표와 규제를 동시에 다루는 데이터 기반 핀테크 PM",
-      en: "Data-driven fintech PM that balances metrics and regulation",
+      ko: "지표와 규제를 함께 다루는 데이터 기반 PM",
+      en: "Data-driven PM that balances metrics and regulation",
     } satisfies Localized,
     card2Item1Lead: {
-      ko: "데이터 기반 금융 프로덕트 고도화 (Data-driven PM)",
-      en: "Data-driven financial product growth",
+      ko: "데이터 기반 프로덕트 고도화",
+      en: "Data-driven product growth",
     } satisfies Localized,
     card2Item1Sub: {
-      ko: "키즈노트 대규모 행동 데이터 분석 · ML 타게팅 로직 기획 · 적용으로 **BM 매출 2배 성장** 견인",
-      en: "Analyzed large-scale user-behavior data and shipped ML targeting logic at Kidsnote — driving **2× revenue growth**",
+      ko: "키즈노트 사용자 행동 데이터 분석과 ML 타게팅 로직 기획 · 적용으로 **매출 2배\u00a0성장**에\u00a0기여",
+      en: "Analyzed user-behavior data and shipped ML targeting logic at Kidsnote — contributing to **2× revenue growth**",
     } satisfies Localized,
     card2Item2Lead: {
-      ko: "지표(Data)와 규제를 동시에 고려한 PM 의사결정",
-      en: "PM decisions that weigh data and regulation together",
+      ko: "지표와 규제를 함께 고려하는 의사결정",
+      en: "Decisions that weigh data and regulation together",
     } satisfies Localized,
     card2Item2Sub: {
-      ko: "데이터 근거와 컴플라이언스 제약을 통합하는, 핀테크 기획의 핵심 의사결정 역량 증명",
-      en: "Proven ability to fuse data evidence with compliance constraints — the core decision skill in fintech planning",
+      ko: "데이터 근거와 컴플라이언스 제약을 함께 놓고 판단하는 기획 방법을 교육",
+      en: "Teaching a planning approach that considers data evidence and compliance constraints side by side",
+    } satisfies Localized,
+    curriculumShow: {
+      ko: "핀테크 AI PM 커리큘럼 보기",
+      en: "View the Fintech AI PM curriculum",
+    } satisfies Localized,
+    curriculumHide: {
+      ko: "핀테크 AI PM 커리큘럼 접기",
+      en: "Hide the Fintech AI PM curriculum",
     } satisfies Localized,
 
-    // Card 3 — AX methodology
+    // Card 3 — AX planning method
     card3Title: {
-      ko: "경영 전략 프레임워크를 LLM에 이식한 AX 기획 방법론",
-      en: "AX methodology that ports strategy frameworks onto LLMs",
+      ko: "전략 프레임워크를 AI에 접목한 AX 기획 방법",
+      en: "AX planning that brings strategy frameworks to AI",
     } satisfies Localized,
     card3Item1Lead: {
-      ko: "프레임워크 융합형 핀테크 AX 기획",
-      en: "Framework-fused fintech AX planning",
+      ko: "프레임워크 기반 AX 기획",
+      en: "Framework-based AX planning",
     } satisfies Localized,
     card3Item1Sub: {
-      ko: "JTBD · Porter's Five Forces · Value Chain 등 정통 전략 프레임워크를 **LLM 프롬프트 엔지니어링 · Multi-Agent 워크플로우**로 이식",
-      en: "Porting classic strategy frameworks — JTBD, Porter's Five Forces, Value Chain — into **LLM prompt engineering and multi-agent workflows**",
+      ko: "JTBD · Porter's Five Forces · Value Chain을 **LLM 프롬프트와 Multi-Agent 워크플로우**에 접목",
+      en: "Applying JTBD, Porter's Five Forces, and Value Chain through **LLM prompts and multi-agent workflows**",
     } satisfies Localized,
     card3Item2Lead: {
-      ko: "페인포인트 정의 → AI 에이전트 결합 → 자동화 PRD",
-      en: "From pain-point definition to AI-agent automation PRDs",
+      ko: "페인포인트 정의 → AI 에이전트 설계 → PRD",
+      en: "From pain points to AI-agent design to PRD",
     } satisfies Localized,
     card3Item2Sub: {
-      ko: "고객 페인포인트 정의부터 AI 에이전트 결합 비용 최적화 · 자동화까지 아우르는 고도화된 PRD 작성 셋업 능력",
-      en: "Advanced PRD setups spanning pain-point definition through AI-agent cost optimization and automation",
+      ko: "고객 문제 정의부터 에이전트 활용 비용과 자동화 범위까지 담은 PRD 작성",
+      en: "Writing PRDs that cover the customer problem, the cost of using agents, and the scope of automation",
     } satisfies Localized,
 
     // Curriculum preview

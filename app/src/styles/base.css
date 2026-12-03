@@ -95,6 +95,19 @@
     position: relative;
   }
 
+  /* Follow-up section: shares the previous tile's background, quieter title. */
+  .tile-continued {
+    padding-top: 0 !important;
+    scroll-margin-top: 92px !important;
+  }
+  .tile-continued .tile-header {
+    margin-bottom: 40px;
+  }
+  .tile-continued .tile-header h2 {
+    font-size: 28px !important;
+    line-height: 1.25;
+  }
+
   .tile-light {
     background: var(--color-canvas);
     color: var(--color-ink);
@@ -197,5 +210,10 @@
   }
   .tile-header h2 {
     font-size: 32px !important;
+  }
+}
+@media (max-width: 734px) {
+  .tile-continued .tile-header h2 {
+    font-size: 24px !important;
   }
 }

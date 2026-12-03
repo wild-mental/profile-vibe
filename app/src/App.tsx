@@ -6,8 +6,8 @@ import { ProjectsList } from "@/components/projects/ProjectsList";
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
 import { CareerSection } from "@/components/sections/CareerSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
-import { FintechAxSection } from "@/components/sections/FintechAxSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { MissionCriticalSection } from "@/components/sections/MissionCriticalSection";
 import { ProjectsIntroSection } from "@/components/sections/ProjectsIntroSection";
 import { PublishingSection } from "@/components/sections/PublishingSection";
 import { StrengthsSection } from "@/components/sections/StrengthsSection";
@@ -29,9 +29,9 @@ function App() {
         <AchievementsSection />
         <TeachingSection />
         <CareerSection />
+        <MissionCriticalSection />
 
         <PublishingSection />
-        <FintechAxSection />
 
         <ProjectsIntroSection />
         <ProjectsList />
