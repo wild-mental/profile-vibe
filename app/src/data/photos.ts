@@ -14,6 +14,10 @@ export const PHOTOS = {
   "band-photo-kpc-sw-global": { width: 2880, height: 2160, widths: [800, 1200, 1600, 2200, 2880] },
   "band-photo-hana-linux-training": { width: 1600, height: 1200, widths: [800, 1200, 1600] },
   "band-photo-koica-srilanka-workshop": { width: 1440, height: 1080, widths: [800, 1200, 1440] },
+  "band-art-railway-wide": { width: 2172, height: 724, widths: [1440, 2172] },
+  "band-art-mail-wide": { width: 1774, height: 887, widths: [1200, 1774] },
+  "band-art-research-wide": { width: 2172, height: 724, widths: [1440, 2172] },
+  "band-art-maker-wide": { width: 2172, height: 724, widths: [1440, 2172] },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;

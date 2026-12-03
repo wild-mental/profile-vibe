@@ -33,6 +33,95 @@
     opacity: 0.7;
   }
 
+  /*
+   * Generated artwork. From tablet up, the comic sits in the bottom right
+   * corner and the text keeps clear of it (--scene is the width of the drawn
+   * part). On phones the drawn part becomes a strip under the text.
+   */
+  .project-band .band-art {
+    object-position: right center;
+  }
+  .project-band.has-comic {
+    --art: min(1470px, 102vw);
+    --scene: min(676px, 47vw);
+    --fade: linear-gradient(to right, transparent 42%, #000 53%);
+  }
+  .project-band.art-mail {
+    --art: min(1656px, 115vw);
+    --fade: linear-gradient(to right, transparent 45%, #000 58%);
+  }
+  .project-band.art-research {
+    --scene: min(780px, 54vw);
+    --fade: linear-gradient(to right, transparent 36%, #000 47%);
+  }
+  .project-band .band-comic {
+    filter: none;
+    opacity: 1;
+  }
+  .project-band.art-mail .band-comic {
+    mask-image: linear-gradient(to bottom, transparent, #000 16%);
+  }
+  @media (min-width: 735px) {
+    .project-band .band-comic {
+      inset: auto 0 0 auto;
+      width: var(--art);
+      max-width: none;
+      height: auto;
+      mask-image: var(--fade);
+    }
+    .project-band.art-mail .band-comic {
+      mask-image: var(--fade), linear-gradient(to bottom, transparent, #000 16%);
+      mask-composite: intersect;
+    }
+    .project-band.art-research .project-title,
+    .project-band.has-comic .project-body > :not(.ad-revenue-block) {
+      max-width: min(
+        620px,
+        100vw - max(22px, 50vw - 528px) - var(--scene) - 20px
+      );
+    }
+    .project-band.has-comic .project-body > p:has(+ .ad-revenue-block) {
+      max-width: none;
+    }
+  }
+  @media (max-width: 734px) {
+    .project-band.has-comic {
+      flex-direction: column;
+      padding-bottom: 0 !important;
+    }
+    .project-band .band-comic {
+      position: static;
+      order: 2;
+      height: auto;
+      aspect-ratio: 1.38;
+    }
+    .project-band.art-mail .band-comic {
+      aspect-ratio: 0.86;
+    }
+    .project-band.art-research .band-comic {
+      aspect-ratio: 1.56;
+    }
+  }
+  @media (max-width: 1023px) {
+    .project-band.art-maker {
+      flex-direction: column;
+      padding-bottom: 0 !important;
+    }
+    .project-band.art-maker .band-art {
+      position: static;
+      order: 2;
+      height: auto;
+      aspect-ratio: 2.1;
+      filter: brightness(0.8);
+      opacity: 1;
+    }
+  }
+  @media (max-width: 734px) {
+    .project-band.art-maker .band-art {
+      aspect-ratio: 1.28;
+    }
+  }
+
   .project-content {
     position: relative;
     z-index: 2;

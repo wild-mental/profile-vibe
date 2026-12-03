@@ -7,7 +7,15 @@ const BAND_PHOTOS: Record<Exclude<ProjectBandPhoto, "starfield">, PhotoName> = {
   lecture: "band-photo-hana-linux-training",
   workshop: "band-photo-koica-srilanka-workshop",
   overseas: "band-photo-kpc-sw-global",
+  railway: "band-art-railway-wide",
+  mail: "band-art-mail-wide",
+  research: "band-art-research-wide",
+  maker: "band-art-maker-wide",
 };
+
+/** Generated artwork; the comic ones stay bright and carry their own labels. */
+const BAND_ART: ProjectBandPhoto[] = ["railway", "mail", "research", "maker"];
+const BAND_COMICS: ProjectBandPhoto[] = ["railway", "mail", "research"];
 
 /** The photo covers a tall band, so it is drawn wider than the screen. */
 const BAND_SIZES = "(max-width: 734px) 560px, max(100vw, 1800px)";
@@ -35,12 +43,16 @@ export function ProjectBand({
   hasChart,
   children,
 }: ProjectBandProps) {
+  const isArt = BAND_ART.includes(photo);
+  const isComic = BAND_COMICS.includes(photo);
   const classes = [
     "project-band",
     tone === "tone-2" ? "tone-2" : "",
     tone === "tone-3" ? "tone-3" : "",
     short ? "short" : "",
     hasChart ? "has-chart" : "",
+    isArt ? `has-art art-${photo}` : "",
+    isComic ? "has-comic" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -52,7 +64,9 @@ export function ProjectBand({
           name={BAND_PHOTOS[photo]}
           alt=""
           sizes={BAND_SIZES}
-          className="band-photo"
+          className={["band-photo", isArt ? "band-art" : "", isComic ? "band-comic" : ""]
+            .filter(Boolean)
+            .join(" ")}
         />
       ) : null}
       <div className="project-content">

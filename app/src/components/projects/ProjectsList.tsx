@@ -120,7 +120,7 @@ function KakaoKidsnote() {
       num={KAKAO.num}
       org={t(KAKAO.org)}
       tone="tone-3"
-      photo="starfield"
+      photo="railway"
       hasChart
       title={
         <>
@@ -154,7 +154,7 @@ function AxiaSoftCoinbit() {
       num={AXIA.num}
       org={t(AXIA.org)}
       tone="tone-2"
-      photo="starfield"
+      photo="mail"
       title={
         <>
           {t(AXIA.titleLine1)}
@@ -188,7 +188,7 @@ function KrivetResearch() {
       num={KRIVET.num}
       org={t(KRIVET.org)}
       tone="tone-3"
-      photo="starfield"
+      photo="research"
       short
       title={
         <>
@@ -246,7 +246,7 @@ function HanbatResearch() {
       num={HANBAT.num}
       org={t(HANBAT.org)}
       tone="tone-2"
-      photo="starfield"
+      photo="maker"
       short
       title={
         <>

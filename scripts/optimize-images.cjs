@@ -26,6 +26,10 @@ const PHOTOS = {
   "band-photo-kpc-sw-global.jpg": [800, 1200, 1600, 2200, 2880],
   "band-photo-hana-linux-training.jpeg": [800, 1200, 1600],
   "band-photo-koica-srilanka-workshop.jpeg": [800, 1200, 1440],
+  "band-art-railway-wide.png": [1440, 2172],
+  "band-art-mail-wide.png": [1200, 1774],
+  "band-art-research-wide.png": [1440, 2172],
+  "band-art-maker-wide.png": [1440, 2172],
 };
 const SCREENSHOTS = [
   path.join(ASSETS, "linkedin-recommendation-kakao-kidsnote.png"),

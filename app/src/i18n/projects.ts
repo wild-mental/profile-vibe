@@ -262,7 +262,7 @@ export const KAKAO: KakaoCopy = {
     en: "Outcome over 2 years as sole owner",
   },
   metricValue: {
-    ko: "광고 매출 2배 이상 성장 · 개발 장애율 0%",
+    ko: "광고 매출 2배 이상 성장 · 개발\u00a0장애율\u00a00%",
     en: "Ad revenue more than 2× · zero engineering incidents",
   },
   bullets: {
