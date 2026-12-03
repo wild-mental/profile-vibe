@@ -1,6 +1,7 @@
 import { useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import {
+  ALL_SKILLS_URL,
   NEWSLETTER_ISSUES,
   NEWSLETTER_SUBSCRIBE_URL,
   SKILL_GROUPS,
@@ -66,7 +67,7 @@ export function PublishingSection() {
         <div className="mt-12">
           <h3 className="publishing-skills-title">{t(s.skillsTitle)}</h3>
           <p className="publishing-skills-sub">{t(s.skillsSub)}</p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {t(SKILL_GROUPS).map((group) => (
               <div key={group.icon} className="highlight-card">
                 <div className="icon-circle">
@@ -82,7 +83,7 @@ export function PublishingSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {skill.repo}{" "}
+                        {skill.name ?? skill.repo}{" "}
                         <i className="bi bi-box-arrow-up-right" />
                       </a>
                       <span className="sub-line">{skill.desc}</span>
@@ -92,6 +93,11 @@ export function PublishingSection() {
               </div>
             ))}
           </div>
+          <p className="publishing-skills-more">
+            <a href={ALL_SKILLS_URL} target="_blank" rel="noopener noreferrer">
+              {t(s.moreSkills)} <i className="bi bi-box-arrow-up-right" />
+            </a>
+          </p>
         </div>
       </div>
     </section>

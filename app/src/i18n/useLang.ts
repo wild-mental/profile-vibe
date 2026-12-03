@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { LanguageContext } from "./LanguageContext";
+import { glueSeparators } from "./glueSeparators";
 import type { Lang, Localized } from "./types";
 
 export function useLang() {
@@ -20,5 +21,5 @@ export function useT(): <T>(localized: Localized<T>) => T {
 }
 
 export function pick<T>(localized: Localized<T>, lang: Lang): T {
-  return localized[lang];
+  return glueSeparators(localized[lang]);
 }

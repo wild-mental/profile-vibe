@@ -240,6 +240,9 @@
     text-transform: uppercase;
     color: var(--color-on-dark);
   }
+  .specs-table tbody th {
+    white-space: nowrap;
+  }
   .specs-table tr.highlight-row td,
   .specs-table tr.highlight-row th {
     color: var(--color-on-dark);

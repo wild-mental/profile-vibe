@@ -5,7 +5,7 @@ export const TEACHING_ROWS: Localized<readonly TeachingRow[]> = {
   ko: [
     {
       title:
-        "SBA(서울산업진흥원) SeSAC 아카데미 영등포캠퍼스 핀테크 AI PM 과정 — 369시간 전 과정 리드 (특강 2종 · 프로젝트 4개 포함)",
+        "SBA(서울산업진흥원) SeSAC 아카데미 영등포캠퍼스 핀테크 AI PM 과정 — 369시간 전\u00a0과정\u00a0리드 (특강 2종 · 프로젝트 4개 포함)",
       period: "2026.07 ~ 2026.10",
       org: "UD IMPACT",
     },

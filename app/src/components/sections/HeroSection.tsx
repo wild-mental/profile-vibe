@@ -1,4 +1,3 @@
-import { useEffect, useId, useState } from "react";
 import { useLang, useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import {
@@ -7,37 +6,23 @@ import {
   KAKAO_URL,
   LINKEDIN_URL,
 } from "@/data/nav";
-import {
-  HeroCredentialsPanel,
-  HeroCredentialsToggle,
-} from "./HeroCredentials";
+import { HeroCredentials } from "./HeroCredentials";
 
 export function HeroSection() {
   const t = useT();
   const { lang } = useLang();
-  const [credentialsOpen, setCredentialsOpen] = useState(false);
-  const credentialsPanelId = useId();
-
-  useEffect(() => {
-    const syncFromHash = () => {
-      if (window.location.hash === "#about") setCredentialsOpen(true);
-    };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, []);
 
   return (
     <header id="top" className="hero tile-light">
       <div className="hero-grid">
-        <div>
+        <div className="hero-photo">
           <img
             src="/assets/profile-byungjun-park.png"
             alt={t(STRINGS.hero.profilePhotoAlt)}
             className="profile-photo"
           />
         </div>
-        <div>
+        <div className="hero-text">
           <span className="hero-eyebrow">{t(STRINGS.hero.eyebrow)}</span>
           <h1>
             {t(STRINGS.hero.nameKr)}
@@ -47,14 +32,19 @@ export function HeroSection() {
             <span className="tagline-line">
               {t(STRINGS.hero.taglineLead)}
               {/* Line is long — break so the speed phrase (KO: 뉴스 속도로 / EN: at the speed of news) starts a new line. */}
-              <br />
+              <br className={lang === "en" ? "hero-br-wide" : undefined} />
               <strong>{t(STRINGS.hero.taglineLeadStrong)}</strong>
               {t(STRINGS.hero.taglineLeadTail)}
             </span>
             <span className="tagline-line tagline-subline">
               {t(STRINGS.hero.taglineSubPrefix)}
               {/* EN subline is long — break before the em-dash so the metrics start a new line. */}
-              {lang === "en" && <br />}
+              {lang === "en" && (
+                <>
+                  {" "}
+                  <br className="hero-br-wide" />
+                </>
+              )}
               <strong>{t(STRINGS.hero.taglineSubStrong)}</strong>
             </span>
           </p>
@@ -80,8 +70,6 @@ export function HeroSection() {
                 github.com/wild-mental
               </a>
             </li>
-          </ul>
-          <ul className="contact-list" style={{ marginTop: 10 }}>
             <li>
               <i className="bi bi-envelope-fill" />
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -98,15 +86,9 @@ export function HeroSection() {
               </a>
             </li>
           </ul>
-
-          <HeroCredentialsToggle
-            open={credentialsOpen}
-            panelId={credentialsPanelId}
-            onToggle={() => setCredentialsOpen((v) => !v)}
-          />
         </div>
 
-        <HeroCredentialsPanel id={credentialsPanelId} open={credentialsOpen} />
+        <HeroCredentials />
       </div>
     </header>
   );

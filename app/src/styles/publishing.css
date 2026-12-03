@@ -50,6 +50,18 @@
     text-align: center;
     margin: 0 0 28px;
   }
+  .publishing-skills-more {
+    font-size: 15px;
+    text-align: center;
+    margin: 28px 0 0;
+  }
+  .publishing-skills-more a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .publishing-skills-more a:hover {
+    text-decoration: underline;
+  }
   .highlight-card a.lead-line {
     text-decoration: none;
     overflow-wrap: anywhere;

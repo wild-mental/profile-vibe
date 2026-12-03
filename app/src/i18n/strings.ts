@@ -48,8 +48,8 @@ export const STRINGS = {
 
   hero: {
     eyebrow: {
-      ko: "AI Technical Instructor & IT Strategy Consultant",
-      en: "AI Technical Instructor & IT Strategy Consultant",
+      ko: "AI\u00a0Technical\u00a0Instructor &\u00a0IT\u00a0Strategy\u00a0Consultant",
+      en: "AI\u00a0Technical\u00a0Instructor &\u00a0IT\u00a0Strategy\u00a0Consultant",
     } satisfies Localized,
     nameKr: { ko: "박병준", en: "Byungjun Park" } satisfies Localized,
     nameEn: { ko: "Byungjun Park", en: "박병준" } satisfies Localized,
@@ -74,8 +74,8 @@ export const STRINGS = {
       en: "Korea's national K-Digital Training (KDT), a year-long bootcamp",
     } satisfies Localized,
     taglineSubStrong: {
-      ko: "2기수 연속 100% 수료, 만족도 100% 추천",
-      en: "— two cohorts in a row · 100% graduation · 100% recommend rate",
+      ko: "2기수\u00a0연속 100%\u00a0수료, 만족도\u00a0100%\u00a0추천",
+      en: "— two\u00a0cohorts in\u00a0a\u00a0row · 100%\u00a0graduation · 100%\u00a0recommend\u00a0rate",
     } satisfies Localized,
     kakaoLabel: {
       ko: "카카오톡 오픈프로필 열기",
@@ -174,7 +174,7 @@ export const STRINGS = {
       en: "Special seminars precisely aligned with the on-the-job needs of enterprise IT practitioners, achieving ",
     } satisfies Localized,
     card2Item2SubStrong: {
-      ko: "최고 수준의 만족도 달성",
+      ko: "최고 수준의 만족도\u00a0달성",
       en: "top-tier satisfaction scores",
     } satisfies Localized,
     card2Item3Lead: {
@@ -182,7 +182,7 @@ export const STRINGS = {
       en: "Mentoring at every level — from K-12 and university students through to seasoned industry professionals",
     } satisfies Localized,
     card2Item3Sub: {
-      ko: "미국 인디애나주 초중고 · 퍼듀대학교, 입직자 취업준비 · 진로 멘토링, 현직자 기술교육 전 영역",
+      ko: "미국 인디애나주 초중고 · 퍼듀대학교, 입직자 취업준비 · 진로 멘토링, 현직자 기술교육 전\u00a0영역",
       en: "K-12 schools in Indiana, USA · Purdue University · job-readiness and career mentoring for entry-level engineers · advanced technical training for working professionals.",
     } satisfies Localized,
 
@@ -469,8 +469,8 @@ export const STRINGS = {
       en: "Classroom-tested AI know-how, published as a newsletter and as open-source agent skills.",
     } satisfies Localized,
     newsletterTitle: {
-      ko: "LinkedIn 뉴스레터 · AI Skills for Everyone",
-      en: "LinkedIn Newsletter · AI Skills for Everyone",
+      ko: "LinkedIn 뉴스레터 · AI\u00a0Skills\u00a0for\u00a0Everyone",
+      en: "LinkedIn Newsletter · AI\u00a0Skills\u00a0for\u00a0Everyone",
     } satisfies Localized,
     newsletterLead: {
       ko: "모든 사람이 탁월한 AI 사용 역량에 도달할 수 있도록 안내하는 연재 — 2026.07 창간.",
@@ -489,8 +489,12 @@ export const STRINGS = {
       en: "Agentic Engineering & Problem-Solving Skill Set — Defined and Published",
     } satisfies Localized,
     skillsSub: {
-      ko: "Cursor · Claude Code · Codex 지원 · 10+ 핵심 스킬 공개 (GitHub)",
+      ko: "Cursor · Claude Code · Codex 지원 · 10+\u00a0핵심\u00a0스킬\u00a0공개\u00a0(GitHub)",
       en: "Works with Cursor, Claude Code, and Codex · 10+ core skills open-sourced on GitHub",
+    } satisfies Localized,
+    moreSkills: {
+      ko: "그 외 공개 스킬은 GitHub에서 보기",
+      en: "See the rest of the published skills on GitHub",
     } satisfies Localized,
   },
 

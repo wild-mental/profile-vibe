@@ -10,8 +10,7 @@ import type { CohortRow } from "@/types";
  *  1. enterprise IT-training satisfaction,
  *  2. a LinkedIn peer recommendation,
  *  3. the KDT long-track program record (stats always visible; the bulky
- *     per-cohort evidence cards live behind a disclosure toggle, mirroring the
- *     hero "교육 & 자격 사항" pattern).
+ *     per-cohort evidence cards live behind a disclosure toggle).
  */
 export function AchievementsSection() {
   const t = useT();

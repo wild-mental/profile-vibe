@@ -13,7 +13,7 @@ import {
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
 import { useChartScrollJacking } from "@/hooks/useChartScrollJacking";
-import { useLang } from "@/i18n";
+import { pick, useLang } from "@/i18n";
 import { KAKAO } from "@/i18n/projects";
 
 ChartJS.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
@@ -380,11 +380,13 @@ export function AdRevenueChart() {
     <div className="ad-revenue-block" ref={blockRef}>
       <header className="ad-revenue-header">
         <p className="ad-revenue-eyebrow">{KAKAO.chartEyebrow[lang]}</p>
-        <h4 className="ad-revenue-title">{KAKAO.chartTitle[lang]}</h4>
+        <h4 className="ad-revenue-title">{pick(KAKAO.chartTitle, lang)}</h4>
         <p className="ad-revenue-sub">
-          {KAKAO.chartSubLead[lang]}{" "}
-          <span className="ad-revenue-dot" />
-          {KAKAO.chartSubTenureNote[lang]}
+          {pick(KAKAO.chartSubLead, lang)}{" "}
+          <span className="ad-revenue-legend">
+            <span className="ad-revenue-dot" />
+            {KAKAO.chartSubTenureNote[lang]}
+          </span>
         </p>
       </header>
 

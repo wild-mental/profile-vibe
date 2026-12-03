@@ -6,7 +6,7 @@ export const EDUCATION: Localized<readonly TimelineItem[]> = {
     {
       period: "2025.08",
       title: "AI 빅데이터 MS & Executive MBA",
-      desc: "aSSIST · SDG Management School (스위스 제네바)",
+      desc: "aSSIST · SDG Management School (스위스\u00a0제네바)",
     },
     {
       period: "2023.08",
@@ -23,7 +23,7 @@ export const EDUCATION: Localized<readonly TimelineItem[]> = {
     {
       period: "Aug. 2025",
       title: "MS in AI & Big Data · Executive MBA",
-      desc: "aSSIST · SDG Management School (Geneva, Switzerland)",
+      desc: "aSSIST · SDG Management School (Geneva,\u00a0Switzerland)",
     },
     {
       period: "Aug. 2023",

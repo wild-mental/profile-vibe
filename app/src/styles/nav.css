@@ -193,3 +193,15 @@
     padding: 0 4px;
   }
 }
+
+/* Small phones: keep the full brand and the menu button inside the bar. */
+@media (max-width: 430px) {
+  .global-nav-inner {
+    gap: 6px !important;
+    padding: 0 12px 0 16px !important;
+  }
+  .global-nav .nav-brand {
+    font-size: 12px !important;
+    gap: 6px !important;
+  }
+}

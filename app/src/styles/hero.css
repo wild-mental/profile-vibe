@@ -13,8 +13,6 @@
     grid-template-columns: minmax(180px, 280px) 1fr;
     column-gap: 64px;
     row-gap: 28px;
-    /* Top-align columns so expanding the credentials panel (which grows the
-       text column) never re-centers and shifts the profile photo. */
     align-items: start;
     max-width: 1100px;
     margin: 0 auto;
@@ -84,9 +82,9 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 10px 24px;
   }
   .contact-list li {
     display: inline-flex;
@@ -109,65 +107,12 @@
     text-decoration: none;
   }
 
-  /* --- Condensed "Education & Certifications" disclosure -------------- */
+  /* --- Education & Certifications: always-visible full-width row ------- */
   .hero-credentials {
-    width: 100%;
-    margin-top: 28px;
-    scroll-margin-top: 72px;
-  }
-  .hero-credentials-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 100%;
-    padding: 10px 16px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-md);
-    background: var(--color-canvas);
-    color: var(--color-ink);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.016em;
-    cursor: pointer;
-    transition:
-      border-color 0.18s ease,
-      color 0.18s ease;
-  }
-  .hero-credentials-toggle:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-  }
-  .hero-credentials-toggle > .bi-mortarboard-fill {
-    color: var(--color-primary);
-    font-size: 17px;
-  }
-  .hero-credentials-hint {
-    margin-left: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-ink-muted-80);
-  }
-  .hero-credentials-toggle:hover .hero-credentials-hint {
-    color: var(--color-primary);
-  }
-  .hero-credentials-chevron {
-    font-size: 12px;
-    transition: transform 0.2s ease;
-  }
-  .hero-credentials-chevron.is-open {
-    transform: rotate(180deg);
-  }
-
-  .hero-credentials-panel {
-    /* Break out of the text column and span the full hero width (down under
-       the profile photo) so the reveal fills the row for visual balance. */
     grid-column: 1 / -1;
-    animation: hero-credentials-reveal 0.24s ease;
-  }
-  .hero-credentials-panel[hidden] {
-    display: none;
-  }
-  .hero-credentials-grid {
+    width: 100%;
+    margin-top: 20px;
+    scroll-margin-top: 72px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
@@ -195,17 +140,6 @@
   }
 }
 
-@keyframes hero-credentials-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 734px) {
   .hero {
     padding: 48px 0 !important;
@@ -216,12 +150,12 @@
     font-size: 48px !important;
   }
 }
+/* Tablet: keep the photo beside the text, like desktop, at a smaller size. */
 @media (max-width: 833px) {
   .hero-grid {
-    grid-template-columns: 1fr !important;
-    gap: 32px !important;
-    text-align: center;
-    justify-items: center;
+    grid-template-columns: 200px 1fr !important;
+    column-gap: 32px !important;
+    align-items: center !important;
   }
   .hero h1 {
     font-size: 40px !important;
@@ -231,24 +165,57 @@
     margin-left: 0 !important;
     margin-top: 6px !important;
   }
-  .contact-list {
-    justify-content: center;
-  }
   .hero-credentials {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-credentials-grid {
-    grid-template-columns: 1fr !important;
-    width: 100%;
+    margin-top: 8px;
   }
 }
+/* Mobile: small photo beside the title and name; everything else full width. */
 @media (max-width: 640px) {
+  .hero-grid {
+    grid-template-columns: 104px 1fr !important;
+    column-gap: 18px !important;
+    row-gap: 0 !important;
+  }
+  .hero-photo {
+    grid-row: 1 / span 2;
+  }
+  .hero-text {
+    display: contents;
+  }
+  .hero-eyebrow {
+    align-self: end;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
   .hero h1 {
-    font-size: 34px !important;
+    align-self: start;
+    font-size: 30px !important;
+    margin: 0;
+  }
+  .hero h1 .name-roman {
+    margin-top: 2px !important;
   }
   .hero .tagline {
+    grid-column: 1 / -1;
     font-size: 17px !important;
+    margin: 22px 0 18px;
+  }
+  .hero-br-wide {
+    display: none;
+  }
+  .contact-list {
+    grid-column: 1 / -1;
+  }
+  .hero-credentials {
+    grid-template-columns: 1fr !important;
+    margin-top: 28px;
+  }
+}
+/* Two contact columns no longer fit: one item per line. */
+@media (max-width: 430px) {
+  .contact-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

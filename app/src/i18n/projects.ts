@@ -244,10 +244,10 @@ export const KAKAO: KakaoCopy = {
     en: "Kidsnote ad revenue · 2020 — 2023",
   },
   chartSubLead: {
-    ko: "월별 매출 (단위 · 백만원) · 재직 기간(21.09 ~ 23.07)",
-    en: "Monthly revenue (KRW millions) · tenure window: Sep. 2021 — Jul. 2023",
+    ko: "월별 매출 (단위 · 백만원) · 단독\u00a0책임\u00a0기간(21.09\u00a0~\u00a023.07)",
+    en: "Monthly revenue (KRW millions) · sole-ownership period: Sep. 2021 — Jul. 2023",
   },
-  chartSubTenureNote: { ko: " 표시", en: " marker" },
+  chartSubTenureNote: { ko: "표시", en: "marker" },
   chartHintDesktop: {
     ko: "↔ 마우스 휠을 굴리면 그래프가 좌우로 스크롤됩니다",
     en: "↔ Scroll the wheel to pan the chart left ↔ right",
@@ -277,13 +277,13 @@ export const KAKAO: KakaoCopy = {
     ] as const,
   },
   tooltipTenureTag: {
-    ko: "  · 재직 기간",
-    en: "  · tenure",
+    ko: "  · 단독 책임 기간",
+    en: "  · sole ownership",
   },
-  refPreAvg: { ko: "기존 평균", en: "Pre-tenure avg." },
-  refPreMax: { ko: "기존 최대", en: "Pre-tenure max" },
-  refTenureAvg: { ko: "재직 평균", en: "Tenure avg." },
-  refTenureMax: { ko: "재직 최대", en: "Tenure max" },
+  refPreAvg: { ko: "기존 평균", en: "Prior avg." },
+  refPreMax: { ko: "기존 최대", en: "Prior max" },
+  refTenureAvg: { ko: "담당 평균", en: "Owner avg." },
+  refTenureMax: { ko: "담당 최대", en: "Owner max" },
   yAxisUnitSuffix: { ko: "억", en: "00M" },
   monthShort: {
     ko: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"] as const,

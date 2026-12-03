@@ -45,10 +45,9 @@
     letter-spacing: -0.01em;
     color: var(--color-body-muted);
     margin: 0;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
+  }
+  .ad-revenue-legend {
+    white-space: nowrap;
   }
   .ad-revenue-dot {
     display: inline-block;

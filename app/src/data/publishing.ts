@@ -9,26 +9,34 @@ export const NEWSLETTER_ISSUES: Localized<
   ko: [
     { date: "2026.07.10", title: "AI에게 당신과 함께하기 위한 '사회화'를 시켜보세요" },
     { date: "2026.07.26", title: "AI 에이전트에 자신있게 명령하기 위한 기본기" },
-    { date: "2026.08.15", title: "AI에게 내 사고의 운전대를 넘기지 않는 법" },
+    { date: "2026.08.15", title: "AI에게 내 사고의 운전대를 넘기지\u00a0않는\u00a0법" },
     { date: "2026.10.22", title: "AI 시대, 인간의 작업 오너십은 무엇이고 어떻게 지킬 수 있을까?" },
+    { date: "2026.11.07", title: "어디로 튈지 모르는 AI 자율성, 원하는 방향으로만 극대화하려면?" },
   ] as const,
   en: [
     { date: "Jul. 10, 2026", title: "Give your AI the “socialization” it needs to work with you" },
     { date: "Jul. 26, 2026", title: "The fundamentals of commanding AI agents with confidence" },
     { date: "Aug. 15, 2026", title: "How to keep your hands on the wheel of your own thinking" },
     { date: "Oct. 22, 2026", title: "Work ownership in the AI era — what it is and how to keep it" },
+    { date: "Nov. 7, 2026", title: "AI autonomy can veer anywhere — how to maximize it only in the direction you want" },
   ] as const,
 };
 
-type Skill = { repo: string; desc: string };
+/** `repo` is the path under GITHUB_BASE; set `name` when it differs from the label. */
+type Skill = { repo: string; name?: string; desc: string };
 
 const GITHUB_BASE = "https://github.com/wild-mental/";
 
 export const skillUrl = (repo: string) => `${GITHUB_BASE}${repo}`;
 
+/** All public skill repositories, including the ones not introduced on the page. */
+export const ALL_SKILLS_URL =
+  "https://github.com/wild-mental?tab=repositories&q=skill&type=public";
+
 /**
  * Published skills grouped by kind. Excluded on purpose:
  * aztks-review, grill-it, the notion-* skills, and profile-sum.
+ * The classroom group shows 3 of the 5 skills in wild-ax-class-skills.
  */
 export const SKILL_GROUPS: Localized<
   readonly { icon: string; title: string; skills: readonly Skill[] }[]
@@ -61,6 +69,15 @@ export const SKILL_GROUPS: Localized<
         { repo: "playboard-skill", desc: "레지스트리 파생 SoT 보드 재현 · 운영 하네스 (스킬 + 규칙 + 서브에이전트 + 워크플로우)" },
       ],
     },
+    {
+      icon: "bi-mortarboard",
+      title: "수업 소통 · 학습 지원",
+      skills: [
+        { name: "ask-wild", repo: "wild-ax-class-skills/tree/main/skills/ask-wild", desc: "학습 중 막힌 문제를 질문으로 정리해 강사에게 전달" },
+        { name: "review-wild", repo: "wild-ax-class-skills/tree/main/skills/review-wild", desc: "작업 중인 초안의 공유 상태를 확인하고 강사에게 피드백 요청" },
+        { name: "submit-wild", repo: "wild-ax-class-skills/tree/main/skills/submit-wild", desc: "과제 최종본의 공유 상태를 검사하고 AI 사용 기록과 함께 제출" },
+      ],
+    },
   ] as const,
   en: [
     {
@@ -88,6 +105,15 @@ export const SKILL_GROUPS: Localized<
         { repo: "review-merge-skill", desc: "Sequential PR review — each PR merges only after it passes a verification gate" },
         { repo: "merge-review-skill", desc: "Merges coupled PR stacks bottom-up, then reviews the integrated result live" },
         { repo: "playboard-skill", desc: "Harness for a registry-derived source-of-truth board — skills, rules, subagents, and workflows" },
+      ],
+    },
+    {
+      icon: "bi-mortarboard",
+      title: "Classroom Communication & Learning Support",
+      skills: [
+        { name: "ask-wild", repo: "wild-ax-class-skills/tree/main/skills/ask-wild", desc: "Turns a learner's sticking point into a clear question and sends it to the instructor" },
+        { name: "review-wild", repo: "wild-ax-class-skills/tree/main/skills/review-wild", desc: "Checks that a work-in-progress draft is shared properly, then requests instructor feedback" },
+        { name: "submit-wild", repo: "wild-ax-class-skills/tree/main/skills/submit-wild", desc: "Checks sharing on the final assignment and submits it with a record of AI use" },
       ],
     },
   ] as const,

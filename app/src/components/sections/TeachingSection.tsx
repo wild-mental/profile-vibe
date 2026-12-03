@@ -1,3 +1,4 @@
+import { PhraseText } from "@/components/ui/PhraseText";
 import { useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import { TEACHING_ROWS } from "@/data/teaching";
@@ -27,7 +28,9 @@ export function TeachingSection() {
             <tbody>
               {rows.map((row, idx) => (
                 <tr key={`${row.period}-${idx}`}>
-                  <td>{row.title}</td>
+                  <td>
+                    <PhraseText>{row.title}</PhraseText>
+                  </td>
                   <td>{row.period}</td>
                   <td>
                     <span className="badge-notion">{row.org}</span>

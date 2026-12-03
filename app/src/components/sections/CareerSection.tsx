@@ -1,3 +1,4 @@
+import { PhraseText } from "@/components/ui/PhraseText";
 import { useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import { CAREER_ROWS } from "@/data/career";
@@ -33,7 +34,9 @@ export function CareerSection() {
                   </td>
                   <td>{row.period}</td>
                   <td>{row.role}</td>
-                  <td>{row.job}</td>
+                  <td>
+                    <PhraseText>{row.job}</PhraseText>
+                  </td>
                 </tr>
               ))}
             </tbody>

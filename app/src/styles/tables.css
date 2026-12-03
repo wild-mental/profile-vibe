@@ -59,3 +59,31 @@
     border-radius: var(--radius-pill);
   }
 }
+
+/* Mobile: fixed columns would be clipped, so each row stacks like a card. */
+@media (max-width: 734px) {
+  .comparison-table table,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table td {
+    display: block;
+  }
+  .comparison-table thead {
+    display: none;
+  }
+  .comparison-table tbody tr {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .comparison-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .comparison-table tbody td {
+    padding: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .comparison-table tbody td + td {
+    margin-top: 6px;
+    color: var(--color-ink-muted-80) !important;
+  }
+}
