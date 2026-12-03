@@ -13,6 +13,7 @@ type StrengthItem = {
 type StrengthCard = {
   /** Shown as a pill under the section title, in card order. */
   keyword: string;
+  /** `**bold**` segments mark the key phrase, shown in blue. */
   title: string;
   items: readonly StrengthItem[];
 };
@@ -33,7 +34,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
   ko: [
     {
       keyword: "Personalized Learning Specialist",
-      title: "학습자의 Human\u00a0AX를 확실히 이끄는 교육 설계와 지도 노하우",
+      title: "학습자의 **Human\u00a0AX**를 확실히 이끄는 교육 설계와 지도 노하우",
       items: [
         {
           lead: "AI · 빅데이터 · 클라우드 최신 도구의 즉시\u00a0도입",
@@ -76,7 +77,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
     },
     {
       keyword: "AI & IT Engineering Excellence",
-      title: "클라우드 기반 대규모\u00a0플랫폼 서비스에서의 무장애\u00a0엔지니어링",
+      title: "클라우드 기반 대규모\u00a0플랫폼 서비스에서의 **무장애\u00a0엔지니어링**",
       items: [
         {
           lead: "확장 가능한 시스템 설계 · 구현 실무 경험",
@@ -128,7 +129,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
     },
     {
       keyword: "Tech & Business Trend Insight",
-      title: "글로벌 기술\u00a0&\u00a0산업 인사이트 기반 진로\u00a0멘토링 및\u00a0전략\u00a0컨설팅",
+      title: "글로벌 기술\u00a0&\u00a0산업 인사이트 기반 **진로\u00a0멘토링** 및\u00a0**전략\u00a0컨설팅**",
       items: [
         {
           lead: "스타트업 조직 기술역량 및 전략 컨설팅",
@@ -171,7 +172,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
   en: [
     {
       keyword: "Personalized Learning Specialist",
-      title: "Course design and coaching that carry learners through their own Human\u00a0AX",
+      title: "Course design and coaching that carry learners through their own **Human\u00a0AX**",
       items: [
         {
           lead: "Immediate adoption of the latest AI, big-data, and cloud tools",
@@ -214,7 +215,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
     },
     {
       keyword: "AI & IT Engineering Excellence",
-      title: "Zero-incident engineering on large\u2011scale, cloud\u2011based platform services",
+      title: "**Zero-incident engineering** on large\u2011scale, cloud\u2011based platform services",
       items: [
         {
           lead: "Hands-on design and implementation of scalable systems",
@@ -266,7 +267,7 @@ export const STRENGTH_CARDS: Localized<readonly StrengthCard[]> = {
     },
     {
       keyword: "Tech & Business Trend Insight",
-      title: "Career mentoring and strategy consulting grounded in global tech & industry insight",
+      title: "**Career mentoring** and **strategy consulting** grounded in global tech & industry insight",
       items: [
         {
           lead: "Consulting on startup technical capability and strategy",

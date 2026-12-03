@@ -1,124 +1,185 @@
 import type { Localized } from "@/i18n";
-import type { CohortRow } from "@/types";
+import type { EvidenceImage, ReviewBoardData } from "@/types";
 
-export const KDT_STATS: Localized<
-  readonly { number: string; label: string; sub: string }[]
-> = {
-  ko: [
-    {
-      number: "100%",
-      label: "2기수 연속 수료율",
-      sub: "2024년 · 2025년 삼육대학교 KDT",
+/**
+ * Sahmyook University KDT, 1,000 hours, both cohorts taught in full. Scores come
+ * from the official course survey shown in {@link KDT_EVIDENCE}; every quote is a
+ * verbatim excerpt from a different learner (English ones are translations).
+ */
+export const KDT_BOARD: Localized<ReviewBoardData> = {
+  ko: {
+    scores: [
+      {
+        values: [{ value: "100", unit: "%" }],
+        label: "2기수 연속 수료율",
+        source: "최초 등록자 전원 수료",
+      },
+      {
+        values: [{ value: "100", unit: "%" }],
+        label: "교육과정 추천",
+        source: "만족도 조사 응답자 전원\u00a0추천",
+      },
+      {
+        values: [
+          { value: "4.8", unit: "/ 5", name: "2024" },
+          { value: "4.7", unit: "/ 5", name: "2025" },
+        ],
+        label: "과정 평균 만족도",
+        source: "고용24 공식 만족도 조사",
+      },
+      {
+        values: [
+          { value: "4.9", unit: "/ 5", name: "2024" },
+          { value: "5.0", unit: "/ 5", name: "2025" },
+        ],
+        label: "교강사 만족도",
+        source: "고용24 공식 만족도 조사",
+      },
+    ],
+    featured: {
+      text: "9개월\u00a0동안\u00a0함께하면서 2년동안 배운 것 같은 기분이 들 정도로, 컴팩트한\u00a0훈련과정이었습니다. 이\u00a0수업은 죽을\u00a0때까지 기억에 남을\u00a0것\u00a0같습니다",
+      source: "2024년 수강생",
     },
-    {
-      number: "1,000시간",
-      label: "풀스택 엔지니어 양성 장기과정",
-      sub: "2년간 누적 수료생 48명 전원 이수",
+    themes: [
+      {
+        icon: "bi-graph-up-arrow",
+        title: "눈에 띄는 성장",
+        reviews: [
+          {
+            text: "훈련과정 수료 후에는 코딩 실력과 협업 능력이 눈에 띄게\u00a0발전했습니다.",
+            source: "2024년 수강생",
+          },
+          {
+            text: "수강 수료 전과 후의 차이점이 명확한 훈련이었습니다. 정말 많은 기술 성장을\u00a0했습니다!",
+            source: "2025년 수강생",
+          },
+        ],
+      },
+      {
+        icon: "bi-briefcase",
+        title: "현업 중심 커리큘럼",
+        reviews: [
+          {
+            text: "해당 내용이 현업을 기준으로 어떻게 적용이 되는지, 왜 이 내용이 중요한지 등을 매우 타당한 이유와 근거로 알기 쉬운 방식으로 설명을\u00a0해주어",
+            source: "2024년 수강생",
+          },
+          {
+            text: "체계적인 커리큘럼과 전문적 지식, 대학교에서 접하지 못할 현업과 관련된 부분들 정말 많이\u00a0배웠습니다.",
+            source: "2025년 수강생",
+          },
+        ],
+      },
+      {
+        icon: "bi-person-heart",
+        title: "세심한 지도",
+        reviews: [
+          {
+            text: "실무 중심의 깊이 있는 지식뿐 아니라, 백엔드 개발자로서 가져야 할 문제 해결 능력과 직업적인 태도까지 세심하게 가르쳐\u00a0주셨습니다.",
+            source: "2024년 수강생",
+          },
+          {
+            text: "강사님의 강의 퀄리티가 매우 좋았으며, 프로젝트 위주 진행이\u00a0좋았다.",
+            source: "2024년 수강생",
+          },
+        ],
+      },
+    ],
+  },
+  en: {
+    scores: [
+      {
+        values: [{ value: "100", unit: "%" }],
+        label: "Graduation, two cohorts in a\u00a0row",
+        source: "All initial enrollees",
+      },
+      {
+        values: [{ value: "100", unit: "%" }],
+        label: "Would recommend",
+        source: "Every survey\u00a0respondent",
+      },
+      {
+        values: [
+          { value: "4.8", unit: "/ 5", name: "2024" },
+          { value: "4.7", unit: "/ 5", name: "2025" },
+        ],
+        label: "Average course satisfaction",
+        source: "Official Work24 survey",
+      },
+      {
+        values: [
+          { value: "4.9", unit: "/ 5", name: "2024" },
+          { value: "5.0", unit: "/ 5", name: "2025" },
+        ],
+        label: "Instructor satisfaction",
+        source: "Official Work24 survey",
+      },
+    ],
+    featured: {
+      text: "It was so compact that nine months together felt like two years of learning. I will remember this class until the day I\u00a0die.",
+      source: "2024 learner",
     },
-    {
-      number: "100%",
-      label: "교육과정 만족도 추천",
-      sub: "만족도 조사 제출 인원 전원 추천",
-    },
-  ] as const,
-  en: [
-    {
-      number: "100%",
-      label: "Graduation rate · 2 consecutive cohorts",
-      sub: "2024 · 2025 Sahmyook University KDT",
-    },
-    {
-      number: "1,000 hrs",
-      label: "Full-stack engineer long-track program",
-      sub: "48 graduates in total over two years — all completed",
-    },
-    {
-      number: "100%",
-      label: "Would-recommend rate",
-      sub: "All survey respondents recommended the course",
-    },
-  ] as const,
+    themes: [
+      {
+        icon: "bi-graph-up-arrow",
+        title: "Visible growth",
+        reviews: [
+          {
+            text: "After completing the program, my coding and collaboration skills improved\u00a0noticeably.",
+            source: "2024 learner",
+          },
+          {
+            text: "The difference between before and after was clear. I grew so much\u00a0technically!",
+            source: "2025 learner",
+          },
+        ],
+      },
+      {
+        icon: "bi-briefcase",
+        title: "Industry-grounded curriculum",
+        reviews: [
+          {
+            text: "Explained in an easy way, with sound reasons, how each topic applies in real work and why it\u00a0matters",
+            source: "2024 learner",
+          },
+          {
+            text: "A systematic curriculum and expert knowledge. I learned so much about real work that university does not\u00a0cover.",
+            source: "2025 learner",
+          },
+        ],
+      },
+      {
+        icon: "bi-person-heart",
+        title: "Attentive teaching",
+        reviews: [
+          {
+            text: "Taught with care not only deep, practical knowledge but also the problem-solving skills and professional attitude a backend developer\u00a0needs.",
+            source: "2024 learner",
+          },
+          {
+            text: "The quality of the lectures was excellent, and I liked the project-based\u00a0approach.",
+            source: "2024 learner",
+          },
+        ],
+      },
+    ],
+  },
 };
 
-export const KDT_COHORTS: Localized<readonly CohortRow[]> = {
+const DIR =
+  "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료";
+
+/** Original screenshots, shown as small thumbnails that open full size. */
+export const KDT_EVIDENCE: Localized<readonly EvidenceImage[]> = {
   ko: [
-    {
-      id: "kdt-2024",
-      title: "2024년 삼육대학교 KDT 1,000시간 장기과정",
-      badges: [
-        { icon: "bi-people-fill", label: "29명 중 29명 수료 100%" },
-        {
-          icon: "bi-hand-thumbs-up-fill",
-          label: "만족도 조사 제출 인원 전원 추천 100%",
-        },
-      ],
-      satisfaction: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2024-satisfaction-survey.png",
-        caption: "2024년 KDT 만족도 조사 결과",
-      },
-      reviews: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2024-student-reviews.png",
-        caption: "2024년 KDT 수강생 후기",
-      },
-    },
-    {
-      id: "kdt-2025",
-      title: "2025년 삼육대학교 KDT 1,000시간 장기과정",
-      badges: [
-        { icon: "bi-people-fill", label: "19명 중 19명 수료 100%" },
-        {
-          icon: "bi-hand-thumbs-up-fill",
-          label: "만족도 조사 제출 인원 전원 추천 100%",
-        },
-      ],
-      satisfaction: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2025-satisfaction-survey.png",
-        caption: "2025년 KDT 만족도 조사 결과",
-      },
-      reviews: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2025-student-reviews.png",
-        caption: "2025년 KDT 수강생 후기",
-      },
-    },
-  ] as const,
+    { src: `${DIR}/kdt-2024-satisfaction-survey.png`, caption: "2024년 만족도 조사" },
+    { src: `${DIR}/kdt-2024-student-reviews.png`, caption: "2024년 수강 후기" },
+    { src: `${DIR}/kdt-2025-satisfaction-survey.png`, caption: "2025년 만족도 조사" },
+    { src: `${DIR}/kdt-2025-student-reviews.png`, caption: "2025년 수강 후기" },
+  ],
   en: [
-    {
-      id: "kdt-2024",
-      title: "2024 Sahmyook University KDT · 1,000-hour Long-track Program",
-      badges: [
-        { icon: "bi-people-fill", label: "29 of 29 graduated · 100%" },
-        {
-          icon: "bi-hand-thumbs-up-fill",
-          label: "100% recommend rate among survey respondents",
-        },
-      ],
-      satisfaction: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2024-satisfaction-survey.png",
-        caption: "2024 KDT satisfaction-survey results",
-      },
-      reviews: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2024-student-reviews.png",
-        caption: "2024 KDT learner reviews",
-      },
-    },
-    {
-      id: "kdt-2025",
-      title: "2025 Sahmyook University KDT · 1,000-hour Long-track Program",
-      badges: [
-        { icon: "bi-people-fill", label: "19 of 19 graduated · 100%" },
-        {
-          icon: "bi-hand-thumbs-up-fill",
-          label: "100% recommend rate among survey respondents",
-        },
-      ],
-      satisfaction: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2025-satisfaction-survey.png",
-        caption: "2025 KDT satisfaction-survey results",
-      },
-      reviews: {
-        src: "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료/kdt-2025-student-reviews.png",
-        caption: "2025 KDT learner reviews",
-      },
-    },
-  ] as const,
+    { src: `${DIR}/kdt-2024-satisfaction-survey.png`, caption: "2024 survey" },
+    { src: `${DIR}/kdt-2024-student-reviews.png`, caption: "2024 reviews" },
+    { src: `${DIR}/kdt-2025-satisfaction-survey.png`, caption: "2025 survey" },
+    { src: `${DIR}/kdt-2025-student-reviews.png`, caption: "2025 reviews" },
+  ],
 };

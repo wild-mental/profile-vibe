@@ -60,6 +60,11 @@
     color: var(--color-ink);
   }
 
+  .highlight-card h3 strong {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
   .highlight-card ul {
     list-style: none;
     padding: 0;

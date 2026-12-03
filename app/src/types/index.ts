@@ -34,15 +34,21 @@ export type StrengthCard = {
   bullets: readonly StrengthBullet[];
 };
 
-export type CohortRow = {
-  id: string;
-  title: string;
-  badges: readonly {
-    icon: string;
+export type ReviewQuote = { text: string; source: string };
+
+export type ReviewBoardData = {
+  scores: readonly {
+    /** `name` tells the figures apart when one tile holds more than one. */
+    values: readonly { value: string; unit: string; name?: string }[];
     label: string;
+    source: string;
   }[];
-  satisfaction: EvidenceImage;
-  reviews: EvidenceImage;
+  featured: ReviewQuote;
+  themes: readonly {
+    icon: string;
+    title: string;
+    reviews: readonly ReviewQuote[];
+  }[];
 };
 
 export type TeachingRow = {

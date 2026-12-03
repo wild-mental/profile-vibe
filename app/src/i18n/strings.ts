@@ -101,8 +101,6 @@ export const STRINGS = {
       ko: "자격 사항",
       en: "Certifications",
     } satisfies Localized,
-    expandHint: { ko: "펼쳐보기", en: "Show" } satisfies Localized,
-    collapseHint: { ko: "접기", en: "Hide" } satisfies Localized,
   },
 
   strengths: {
@@ -162,10 +160,6 @@ export const STRINGS = {
       ko: "SDI\u00a0Innovations\u2060(US) · Almotahida\u00a0Education\u00a0Group\u2060(UAE)",
       en: "SDI\u00a0Innovations\u2060(US) · Almotahida\u00a0Education\u00a0Group\u2060(UAE)",
     } satisfies Localized,
-    note: {
-      ko: "모두의연구소 만족도와 추천 의향은 강사가 직접 진행한 수강생 설문 결과이며, 후기는 원문에서 발췌했습니다.",
-      en: "Modulabs scores come from a learner survey I ran myself. Reviews are excerpts translated from Korean.",
-    } satisfies Localized,
   },
 
   kdt: {
@@ -186,40 +180,10 @@ export const STRINGS = {
       ko: "2024 & 2025년 삼육대학교 KDT 1,000시간 장기과정 — 2기수 연속 100% 수료, 총 48명.",
       en: "2024 & 2025 Sahmyook University KDT 1,000-hour program — 100% graduation across two consecutive cohorts, 48 graduates total.",
     } satisfies Localized,
-    cohortsToggle: {
-      ko: "기수별 만족도 조사 · 수강 후기 보기",
-      en: "View per-cohort satisfaction & reviews",
+    originalsLabel: {
+      ko: "원본 보기",
+      en: "Originals",
     } satisfies Localized,
-
-    stats: {
-      gradRate: { ko: "2기수 연속 수료율", en: "Graduation rate (2 cohorts)" } satisfies Localized,
-      gradRateSub: {
-        ko: "2024년 · 2025년 삼육대학교 KDT",
-        en: "2024 · 2025 Sahmyook University KDT",
-      } satisfies Localized,
-      totalLabel: {
-        ko: "총 수료생 (29명 + 19명)",
-        en: "Total graduates (29 + 19)",
-      } satisfies Localized,
-      totalSub: {
-        ko: "전원 1,000시간 장기과정 수료",
-        en: "Every graduate completed the full 1,000-hour program",
-      } satisfies Localized,
-      recommendLabel: {
-        ko: "교육과정 만족도 추천",
-        en: "Recommendation rate",
-      } satisfies Localized,
-      recommendSub: {
-        ko: "만족도 조사 제출 인원 전원 추천",
-        en: "100% of survey respondents recommended the course",
-      } satisfies Localized,
-    },
-
-    satisfactionTab: {
-      ko: "만족도 조사",
-      en: "Satisfaction survey",
-    } satisfies Localized,
-    reviewsTab: { ko: "수강 후기", en: "Learner reviews" } satisfies Localized,
   },
 
   teaching: {

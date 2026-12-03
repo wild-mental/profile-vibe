@@ -93,14 +93,14 @@ export function MissionCriticalSection() {
             </ul>
             <button
               type="button"
-              className="cohorts-toggle mt-6"
+              className="disclosure-toggle mt-6"
               aria-expanded={curriculumOpen}
               aria-controls={curriculumId}
               onClick={() => setCurriculumOpen((v) => !v)}
             >
               {t(curriculumOpen ? s.curriculumHide : s.curriculumShow)}
               <i
-                className={`bi bi-chevron-down cohorts-chevron${curriculumOpen ? " is-open" : ""}`}
+                className={`bi bi-chevron-down disclosure-chevron${curriculumOpen ? " is-open" : ""}`}
                 aria-hidden="true"
               />
             </button>

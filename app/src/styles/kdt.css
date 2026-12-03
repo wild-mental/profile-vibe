@@ -1,47 +1,9 @@
 /* ================================================================
-   KDT — stat-card + cohort-card + evidence patterns
+   Show/hide button + zoomable evidence images
    ================================================================ */
 @layer components {
-  /* --- KDT results subsection (below satisfaction / LinkedIn cards) ---- */
-  .kdt-results {
-    margin-top: 56px;
-    scroll-margin-top: 72px;
-  }
-  .kdt-results-head {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 28px;
-  }
-  .kdt-results-head h3 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 26px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-    color: var(--color-ink);
-    margin: 0 0 10px;
-  }
-  .kdt-results-head h3 i {
-    color: var(--color-primary);
-    font-size: 24px;
-  }
-  .kdt-results-head p {
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--color-ink-muted-80);
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
-
-  /* --- Collapsible per-cohort evidence disclosure --------------------- */
-  .cohorts-disclosure {
-    display: flex;
-    justify-content: center;
-  }
-  .cohorts-toggle {
+  /* --- Show/hide button --- */
+  .disclosure-toggle {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -59,149 +21,16 @@
       border-color 0.18s ease,
       color 0.18s ease;
   }
-  .cohorts-toggle:hover {
+  .disclosure-toggle:hover {
     border-color: var(--color-primary);
     color: var(--color-primary);
   }
-  .cohorts-toggle > .bi-collection-fill {
-    color: var(--color-primary);
-    font-size: 16px;
-  }
-  .cohorts-toggle-hint {
-    margin-left: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-ink-muted-80);
-  }
-  .cohorts-toggle:hover .cohorts-toggle-hint {
-    color: var(--color-primary);
-  }
-  .cohorts-chevron {
+  .disclosure-chevron {
     font-size: 12px;
     transition: transform 0.2s ease;
   }
-  .cohorts-chevron.is-open {
+  .disclosure-chevron.is-open {
     transform: rotate(180deg);
-  }
-
-  .cohorts-panel {
-    margin-top: 28px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: start;
-    animation: cohorts-reveal 0.24s ease;
-  }
-  .cohorts-panel[hidden] {
-    display: none;
-  }
-  .cohorts-panel .cohort-card {
-    margin-bottom: 0;
-  }
-
-  .stat-card {
-    background: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    padding: 32px 24px;
-    text-align: center;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-    box-shadow: none;
-  }
-  .stat-card .stat-number {
-    display: block;
-    font-size: 48px;
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.005em;
-    color: var(--color-primary);
-    margin-bottom: 8px;
-  }
-  .stat-card .stat-label {
-    display: block;
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--color-ink);
-    letter-spacing: -0.022em;
-    margin-top: 4px;
-  }
-  .stat-card .stat-sub {
-    display: block;
-    font-size: 14px;
-    color: var(--color-ink-muted-80);
-    letter-spacing: -0.016em;
-    margin-top: 6px;
-  }
-
-  .cohort-card {
-    background: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin-bottom: 24px;
-    box-shadow: none;
-  }
-  .cohort-header {
-    padding: 24px 32px;
-    border-bottom: 1px solid var(--color-hairline);
-    background: var(--color-canvas);
-  }
-  .cohort-header h3 {
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.19;
-    letter-spacing: 0.011em;
-    margin: 0 0 12px;
-    color: var(--color-ink);
-  }
-  .cohort-header h3 i.text-primary {
-    color: var(--color-primary) !important;
-  }
-
-  .cohort-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-  }
-
-  .cohort-badge {
-    display: inline-flex;
-    align-items: center;
-    background: var(--color-parchment);
-    color: var(--color-ink);
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-hairline);
-  }
-  .cohort-badge i {
-    margin-right: 4px;
-  }
-
-  .cohort-body {
-    padding: 24px 32px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .cohort-evidence-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-ink);
-    letter-spacing: -0.016em;
-  }
-  .cohort-evidence-label i {
-    color: var(--color-primary);
-    font-size: 14px;
   }
 
   .evidence-image-btn {
@@ -269,24 +98,6 @@
     max-height: none;
     border-radius: var(--radius-sm);
   }
-
-}
-
-@keyframes cohorts-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 991.98px) {
-  .cohorts-panel {
-    grid-template-columns: 1fr !important;
-  }
 }
 
 @media (max-width: 575.98px) {
@@ -298,12 +109,3 @@
   }
 }
 
-/* Three narrow stat cards: keep "1,000시간" on one line. */
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .stat-card {
-    padding: 28px 16px !important;
-  }
-  .stat-card .stat-number {
-    font-size: 40px !important;
-  }
-}

@@ -1,4 +1,5 @@
 import type { Localized } from "@/i18n";
+import type { ReviewBoardData, ReviewQuote } from "@/types";
 
 /**
  * Learner feedback from courses I taught. Aggregate scores and anonymous
@@ -10,14 +11,7 @@ import type { Localized } from "@/i18n";
  *
  * Korean quotes are verbatim excerpts; English ones are translations.
  */
-export const REVIEW_SCORES: Localized<
-  readonly {
-    /** `name` tells the figures apart when one tile holds more than one. */
-    values: readonly { value: string; unit: string; name?: string }[];
-    label: string;
-    source: string;
-  }[]
-> = {
+export const REVIEW_SCORES: Localized<ReviewBoardData["scores"]> = {
   ko: [
     {
       values: [
@@ -60,24 +54,20 @@ export const REVIEW_SCORES: Localized<
   ],
 };
 
-export const FEATURED_REVIEW: Localized<{ text: string; source: string }> = {
+export const FEATURED_REVIEW: Localized<ReviewQuote> = {
   ko: {
     text: "내가 만난 선생님중 최고의 선생님. 아낌없이\u00a0알려주신\u00a0강의\u00a0덕분에 정말 많이 성장할수\u00a0있었다.",
-    source: "고용24 수강후기 · 모두의연구소 과정",
+    source:
+      "고용24 수강후기 · 모두의연구소 교육과정 현업 수강생 (AI 활용 서비스 기획/개발 전문가 과정)",
   },
   en: {
     text: "The best teacher I have ever met. Thanks\u00a0to\u00a0lectures that held nothing back, I was able to grow so\u00a0much.",
-    source: "Work24 course review · Modulabs program",
+    source:
+      "Work24 course review · Working professional at Modulabs (AI Service Planning & Development Pro Program)",
   },
 };
 
-export const REVIEW_THEMES: Localized<
-  readonly {
-    icon: string;
-    title: string;
-    reviews: readonly { text: string; source: string }[];
-  }[]
-> = {
+export const REVIEW_THEMES: Localized<ReviewBoardData["themes"]> = {
   ko: [
     {
       icon: "bi-arrow-repeat",

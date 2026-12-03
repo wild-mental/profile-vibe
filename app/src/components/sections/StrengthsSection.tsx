@@ -26,7 +26,7 @@ export function StrengthsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {cards.map((card) => (
             <div key={card.keyword} className="highlight-card">
-              <h3>{card.title}</h3>
+              <h3>{renderInlineStrong(card.title)}</h3>
               <ul>
                 {card.items.map((item) => (
                   <li key={item.lead}>
