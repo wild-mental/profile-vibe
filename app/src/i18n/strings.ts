@@ -302,8 +302,8 @@ export const STRINGS = {
 
     // Curriculum preview
     curriculumTitle: {
-      ko: "핀테크 AI PM 과정 (UD IMPACT · SBA SeSAC 영등포캠퍼스 · 369시간) — 핵심 노하우 영역과 교육 키워드",
-      en: "Fintech AI PM Program (UD IMPACT · SBA SeSAC Yeongdeungpo · 369 hrs) — teaching-module preview",
+      ko: "핀테크 AI PM 과정 (UD IMPACT · SBA · 369시간) — 핵심 노하우 영역과 교육 키워드",
+      en: "Fintech AI PM Program (UD IMPACT · SBA · 369 hrs) — teaching-module preview",
     } satisfies Localized,
     curriculumHeaderModule: { ko: "모듈", en: "Module" } satisfies Localized,
     curriculumHeaderTopic: { ko: "주제", en: "Topic" } satisfies Localized,

@@ -7,7 +7,7 @@ export const CAREER_ROWS: Localized<readonly CareerRow[]> = {
       company: "UD IMPACT",
       period: "2026.07 ~ 2026.10",
       role: "리드 강사 및 커리큘럼 아키텍트",
-      job: "핀테크 AI PM 과정 369시간 설계\u00a0·\u00a0운영 (SBA SeSAC 영등포캠퍼스)",
+      job: "SBA(서울경제진흥원) 핀테크 AI PM 과정 369시간 설계\u00a0·\u00a0운영",
     },
     {
       company: "한국정보교육원",
@@ -63,7 +63,7 @@ export const CAREER_ROWS: Localized<readonly CareerRow[]> = {
       company: "UD IMPACT",
       period: "Jul. 2026 — Oct. 2026",
       role: "Lead Instructor & Curriculum Architect",
-      job: "Designed and led the 369-hour Fintech AI PM program (SBA SeSAC Academy, Yeongdeungpo Campus)",
+      job: "Designed and led the 369-hour Fintech AI PM program for SBA (Seoul Business Agency)",
     },
     {
       company: "Korea Information Education Institute",

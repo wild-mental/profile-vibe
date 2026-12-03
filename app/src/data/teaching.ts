@@ -4,8 +4,13 @@ import type { TeachingRow } from "@/types";
 export const TEACHING_ROWS: Localized<readonly TeachingRow[]> = {
   ko: [
     {
+      title: "CJ-한경아카데미 AX Wave 2기 AI 기획 · 개발 교육",
+      period: "2026.11 ~ 현재",
+      org: "한경아카데미",
+    },
+    {
       title:
-        "SBA(서울산업진흥원) SeSAC 아카데미 영등포캠퍼스 핀테크 AI PM 과정 — 369시간 전\u00a0과정\u00a0리드 (특강 2종 · 프로젝트 4개 포함)",
+        "SBA(서울경제진흥원) 핀테크 AI PM 과정 — 369시간 전\u00a0과정\u00a0리드 (특강 2종 · 프로젝트 4개 포함)",
       period: "2026.07 ~ 2026.10",
       org: "UD IMPACT",
     },
@@ -106,8 +111,13 @@ export const TEACHING_ROWS: Localized<readonly TeachingRow[]> = {
   ] as const,
   en: [
     {
+      title: "CJ × Hankyung Academy · AX Wave Cohort 2 — AI Planning & Development Training",
+      period: "Nov. 2026 — Present",
+      org: "Hankyung Academy",
+    },
+    {
       title:
-        "SBA (Seoul Business Agency) SeSAC Academy, Yeongdeungpo Campus · Fintech AI PM Program — Led the full 369-hour course (incl. 2 special lectures and 4 projects)",
+        "SBA (Seoul Business Agency) · Fintech AI PM Program — Led the full 369-hour course (incl. 2 special lectures and 4 projects)",
       period: "Jul. 2026 — Oct. 2026",
       org: "UD IMPACT",
     },
