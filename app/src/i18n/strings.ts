@@ -19,8 +19,8 @@ export const STRINGS = {
       en: "Byungjun Park · AI Technical Instructor & IT Strategy Consultant",
     } satisfies Localized,
     tagline: {
-      ko: "AI · 빅데이터 · 클라우드 생태계의 최신 기술을 뉴스 속도로 교육과 엔지니어링에 적용합니다.",
-      en: "Bringing the latest from the AI, big-data, and cloud ecosystem into classrooms and production at the speed of news.",
+      ko: "AI 시대 개인과 기업의 성장을 이끄는 Human\u00a0AX\u00a0교육을 제공합니다.",
+      en: "Human\u00a0AX education that drives the growth of people and companies in the age of AI.",
     } satisfies Localized,
     documentTitle: {
       ko: "박병준 | AI 기술 강사 · IT 전략 컨설턴트",
@@ -60,26 +60,32 @@ export const STRINGS = {
       ko: "박병준 프로필 사진",
       en: "Portrait of Byungjun Park",
     } satisfies Localized,
-    taglineLead: {
-      ko: "AI · 빅데이터 · 클라우드 생태계의 최신 트렌드를 ",
-      en: "I apply the latest from the AI, big-data, and cloud ecosystem ",
-    } satisfies Localized,
-    taglineLeadStrong: {
-      ko: "뉴스 속도로",
-      en: "at the speed of news",
-    } satisfies Localized,
-    taglineLeadTail: {
-      ko: " 교육과 엔지니어링에 적용합니다.",
-      en: " — both as an educator and as an engineer.",
-    } satisfies Localized,
-    taglineSubPrefix: {
-      ko: "KDT 장기과정 ",
-      en: "Korea's national K-Digital Training (KDT), a year-long bootcamp",
-    } satisfies Localized,
-    taglineSubStrong: {
-      ko: "2기수\u00a0연속 100%\u00a0수료, 만족도\u00a0100%\u00a0추천",
-      en: "— two\u00a0cohorts in\u00a0a\u00a0row · 100%\u00a0graduation · 100%\u00a0recommend\u00a0rate",
-    } satisfies Localized,
+    /** One line each on wide screens; `**bold**` marks the key phrase. */
+    tagline: {
+      ko: [
+        "AI\u00a0Transformation\u2060(AX)은 기술의 변화인 동시에 인간의\u00a0변화입니다.",
+        "대규모 서비스 무장애 운영과 북미\u00a0&\u00a0중동 비즈니스 경력을 기반으로",
+        "AI\u00a0시대 개인과 기업의 성장을 이끄는 **“Human\u00a0AX\u00a0교육”**\u2060을\u00a0제공합니다.",
+      ],
+      en: [
+        "AI\u00a0Transformation (AX) changes people as much as technology.",
+        "Backed by zero\u2011incident operations and US\u00a0&\u00a0Middle\u00a0East business,",
+        "I provide **“Human\u00a0AX\u00a0education”** to grow people and\u00a0companies.",
+      ],
+    } satisfies Localized<readonly string[]>,
+    /** One proof point per strength card. */
+    taglineProof: {
+      ko: [
+        "재직자\u00a0과정 **만족도\u00a096%**",
+        "KDT\u00a0**2기수\u00a0연속\u00a0100%\u00a0수료**",
+        "서비스\u00a0**장애\u00a00건**",
+      ],
+      en: [
+        "**96%**\u00a0learner\u00a0satisfaction",
+        "**100%**\u00a0KDT\u00a0graduation",
+        "**Zero**\u00a0service\u00a0incidents",
+      ],
+    } satisfies Localized<readonly string[]>,
     kakaoLabel: {
       ko: "카카오톡 오픈프로필 열기",
       en: "Open KakaoTalk profile",

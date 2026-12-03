@@ -29,13 +29,15 @@
 - 공식 헤드라인: **AI Technical Instructor & IT Strategy Consultant** / 한글 **AI 기술 강사 · IT 전략 컨설턴트**. LinkedIn 헤드라인과 같은 문구를 유지한다.
 - 히어로 eyebrow · 탭 제목(`brand.documentTitle`, `index.html`) · 푸터(`brand.nameFooter`)는 전체 문구를 쓴다.
 - 상단 내비게이션(`brand.name`)은 `nowrap`이라 축약형만 쓴다: `박병준 · AI & IT 컨설턴트` / `Byungjun Park · AI & IT Consultant` (기존 문구 유지 — 2026-10-22 사용자 재결정).
+- 링크 미리보기 카드는 `app/index.html`의 `og:` 태그와 `assets/og-pbjworking.jpg`(1200×630)로 만든다. 직함이나 핵심 역량을 바꾸면 함께 고치고, 이미지를 바꿀 때는 파일 이름도 바꾼다(메신저가 예전 이미지를 저장해 둔다).
+- 히어로 대표 문구(`hero.tagline`)는 핵심 역량 카드 세 장과 맞춘다. 아래 줄(`hero.taglineProof`)에는 성과 섹션에 있는 수치만 쓴다. 역량 카드나 수치를 바꾸면 푸터 문구(`brand.tagline`)까지 함께 고친다.
 - 히어로의 교육 사항·자격 사항(`HeroCredentials.tsx`, `#about`)은 카드 테두리 없이 항상 펼쳐 둔다. 숨김형 버튼으로 되돌리지 않는다(2026-12-03 사용자 결정).
 
 ## 반응형 · 줄바꿈 규칙
 
 (2026-12-03 사용자 결정)
 
-- 히어로: 태블릿(641~833px)은 PC처럼 사진(200px)과 글을 나란히, 모바일(640px 이하)은 작은 사진(104px) 옆에 직함 · 이름을 두고 나머지는 왼쪽 정렬로 아래에 둔다. 연락처 4개는 2×2, 430px 이하에서는 한 줄에 하나씩.
+- 히어로: 태블릿(641~1024px)은 PC처럼 사진(200px)과 글을 나란히, 모바일(640px 이하)은 작은 사진(104px) 옆에 직함 · 이름을 두고 나머지는 왼쪽 정렬로 아래에 둔다. 연락처 4개는 2×2, 430px 이하에서는 한 줄에 하나씩.
 - 프로필 사진은 `profile-byungjun-park-{208,312,400,560,840}.webp` 중 화면에 맞는 것만 받는다. 사진을 바꾸면 다섯 크기를 모두 다시 만들고, 표시 크기를 바꾸면 `HeroSection.tsx`와 `index.html`의 `sizes`를 함께 고친다. 원본 PNG는 보관용이며 화면에서 쓰지 않는다.
 - 한국어는 단어 중간에서 끊지 않는다(`base.css`의 `word-break: keep-all`). 제목은 `text-wrap: balance`, 본문은 `pretty`.
 - `·` `—` `+` `→` `~`가 줄 맨 앞에 오지 않도록 `t()`가 자동으로 앞 단어에 붙인다(`i18n/glueSeparators.ts`). 데이터에는 평소처럼 띄어 쓰면 된다. 꼭 붙어야 하는 낱말은 `\u00a0`로 잇는다. 강의 · 경력 표의 괄호 설명은 `PhraseText`가 통째로 다음 줄로 넘긴다.

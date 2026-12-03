@@ -70,6 +70,10 @@
   .hero .tagline-line {
     display: block;
   }
+  .hero .tagline-message {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
   .hero .tagline-subline,
   .hero .tagline-subline strong {
     color: #999999;
@@ -162,13 +166,19 @@
     font-size: 48px !important;
   }
 }
-/* Tablet: keep the photo beside the text, like desktop, at a smaller size. */
-@media (max-width: 833px) {
+/* Tablet and narrow laptops: smaller photo and text so each tagline sentence
+   still fits on its own line. */
+@media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 200px 1fr !important;
     column-gap: 32px !important;
     align-items: center !important;
   }
+  .hero .tagline {
+    font-size: 18px !important;
+  }
+}
+@media (max-width: 833px) {
   .hero h1 {
     font-size: 40px !important;
   }

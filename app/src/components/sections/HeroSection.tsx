@@ -1,4 +1,5 @@
-import { useLang, useT } from "@/i18n";
+import { Fragment } from "react";
+import { useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import {
   CONTACT_EMAIL,
@@ -6,6 +7,7 @@ import {
   KAKAO_URL,
   LINKEDIN_URL,
 } from "@/data/nav";
+import { renderInlineStrong } from "@/lib/renderInlineStrong";
 import { HeroCredentials } from "./HeroCredentials";
 
 /** Square WebP crops; `sizes` below mirrors the photo widths in hero.css. */
@@ -15,7 +17,6 @@ const PHOTO_SRCSET = [208, 312, 400, 560, 840]
 
 export function HeroSection() {
   const t = useT();
-  const { lang } = useLang();
 
   return (
     <header id="top" className="hero tile-light">
@@ -24,7 +25,7 @@ export function HeroSection() {
           <img
             src="/assets/profile-byungjun-park-560.webp"
             srcSet={PHOTO_SRCSET}
-            sizes="(max-width: 640px) 104px, (max-width: 833px) 200px, 280px"
+            sizes="(max-width: 640px) 104px, (max-width: 1024px) 200px, 280px"
             width={560}
             height={560}
             fetchPriority="high"
@@ -40,22 +41,29 @@ export function HeroSection() {
           </h1>
           <p className="tagline">
             <span className="tagline-line">
-              {t(STRINGS.hero.taglineLead)}
-              {/* Line is long — break so the speed phrase (KO: 뉴스 속도로 / EN: at the speed of news) starts a new line. */}
-              <br className={lang === "en" ? "hero-br-wide" : undefined} />
-              <strong>{t(STRINGS.hero.taglineLeadStrong)}</strong>
-              {t(STRINGS.hero.taglineLeadTail)}
+              {/* A finished sentence keeps its break on mobile; others reflow. */}
+              {t(STRINGS.hero.tagline).map((line, i, lines) => (
+                <Fragment key={line}>
+                  {i > 0 ? (
+                    <>
+                      {" "}
+                      <br
+                        className={
+                          lines[i - 1].endsWith(".")
+                            ? undefined
+                            : "hero-br-wide"
+                        }
+                      />
+                    </>
+                  ) : null}
+                  <span className={i === 0 ? "tagline-message" : undefined}>
+                    {renderInlineStrong(line)}
+                  </span>
+                </Fragment>
+              ))}
             </span>
             <span className="tagline-line tagline-subline">
-              {t(STRINGS.hero.taglineSubPrefix)}
-              {/* EN subline is long — break before the em-dash so the metrics start a new line. */}
-              {lang === "en" && (
-                <>
-                  {" "}
-                  <br className="hero-br-wide" />
-                </>
-              )}
-              <strong>{t(STRINGS.hero.taglineSubStrong)}</strong>
+              {renderInlineStrong(t(STRINGS.hero.taglineProof).join("\u00a0· "))}
             </span>
           </p>
 
