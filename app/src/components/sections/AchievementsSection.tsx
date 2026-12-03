@@ -43,8 +43,8 @@ export function AchievementsSection() {
                 image={{
                   src:
                     lang === "en"
-                      ? "/assets/kidsnote-ad-service-commits_en.png"
-                      : "/assets/kidsnote-ad-service-commits.png",
+                      ? "/assets/kidsnote-ad-service-commits_en.webp"
+                      : "/assets/kidsnote-ad-service-commits.webp",
                   caption: t(s.commitsImageCaption),
                 }}
               />
@@ -57,7 +57,7 @@ export function AchievementsSection() {
               <EvidenceImageButton
                 natural
                 image={{
-                  src: "/assets/linkedin-recommendation-kakao-kidsnote.png",
+                  src: "/assets/linkedin-recommendation-kakao-kidsnote.webp",
                   caption: t(s.linkedInImageCaption),
                 }}
               />

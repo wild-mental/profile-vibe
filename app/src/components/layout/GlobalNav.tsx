@@ -16,7 +16,9 @@ export function GlobalNav({ onToggleMobileMenu }: GlobalNavProps) {
         <a className="nav-brand" href="#top">
           <img
             className="nav-brand-icon"
-            src="/assets/profile-icon-white.png"
+            src="/assets/profile-icon-white-96.webp"
+            width={24}
+            height={24}
             alt=""
             aria-hidden="true"
           />

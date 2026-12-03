@@ -1,5 +1,16 @@
 import type { ReactNode } from "react";
+import { Photo } from "@/components/ui/Photo";
+import type { PhotoName } from "@/data/photos";
 import type { ProjectBandPhoto, ProjectBandTone } from "@/types";
+
+const BAND_PHOTOS: Record<Exclude<ProjectBandPhoto, "starfield">, PhotoName> = {
+  lecture: "band-photo-hana-linux-training",
+  workshop: "band-photo-koica-srilanka-workshop",
+  overseas: "band-photo-kpc-sw-global",
+};
+
+/** The photo covers a tall band, so it is drawn wider than the screen. */
+const BAND_SIZES = "(max-width: 734px) 560px, max(100vw, 1800px)";
 
 type ProjectBandProps = {
   id?: string;
@@ -36,7 +47,14 @@ export function ProjectBand({
 
   return (
     <section id={id} className={classes}>
-      <div className={`band-photo ${photo}`} />
+      {photo !== "starfield" ? (
+        <Photo
+          name={BAND_PHOTOS[photo]}
+          alt=""
+          sizes={BAND_SIZES}
+          className="band-photo"
+        />
+      ) : null}
       <div className="project-content">
         <div className="project-meta-row">
           <span className="project-num">{num}</span>

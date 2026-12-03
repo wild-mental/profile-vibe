@@ -36,7 +36,12 @@ export function EvidenceImageButton({
       aria-label={`${image.caption}${t(STRINGS.evidence.expandAriaSuffix)}`}
       onClick={() => open(image)}
     >
-      <img src={image.src} alt={image.caption} loading="lazy" />
+      <img
+        src={image.thumb ?? image.src}
+        alt={image.caption}
+        loading="lazy"
+        decoding="async"
+      />
       <span className="evidence-zoom-hint">
         <i className="bi bi-zoom-in" />
         {t(STRINGS.evidence.zoomHint)}

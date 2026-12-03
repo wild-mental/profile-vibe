@@ -1,3 +1,4 @@
+import { Photo } from "@/components/ui/Photo";
 import { useT } from "@/i18n";
 import {
   AXIA,
@@ -224,9 +225,10 @@ function KpcGlobal() {
       <p>{t(KPC.lead)}</p>
 
       <div className="project-image">
-        <img
-          src="/assets/band-photo-kpc-sw-global.jpg"
+        <Photo
+          name="band-photo-kpc-sw-global"
           alt={t(KPC.imageAlt)}
+          sizes="(max-width: 1100px) 100vw, 1056px"
         />
       </div>
 
@@ -308,7 +310,16 @@ function LuxroboOverseas() {
             {sec.gallery && sec.gallery.length > 0 ? (
               <div className="project-gallery">
                 {sec.gallery.map((img) => (
-                  <img key={img.src} src={img.src} alt={img.alt} />
+                  <Photo
+                    key={img.name}
+                    name={img.name}
+                    alt={img.alt}
+                    sizes={
+                      sec.gallery && sec.gallery.length > 2
+                        ? "(max-width: 734px) 100vw, 440px"
+                        : "(max-width: 734px) 100vw, 540px"
+                    }
+                  />
                 ))}
               </div>
             ) : null}

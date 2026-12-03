@@ -168,18 +168,24 @@ export const KDT_BOARD: Localized<ReviewBoardData> = {
 const DIR =
   "/pages/assets/2024-2025년-kdt-장기과정-2기수-연속-100-수료";
 
+const evidence = (file: string, caption: string): EvidenceImage => ({
+  src: `${DIR}/${file}.webp`,
+  thumb: `${DIR}/${file}-thumb.webp`,
+  caption,
+});
+
 /** Original screenshots, shown as small thumbnails that open full size. */
 export const KDT_EVIDENCE: Localized<readonly EvidenceImage[]> = {
   ko: [
-    { src: `${DIR}/kdt-2024-satisfaction-survey.png`, caption: "2024년 만족도 조사" },
-    { src: `${DIR}/kdt-2024-student-reviews.png`, caption: "2024년 수강 후기" },
-    { src: `${DIR}/kdt-2025-satisfaction-survey.png`, caption: "2025년 만족도 조사" },
-    { src: `${DIR}/kdt-2025-student-reviews.png`, caption: "2025년 수강 후기" },
+    evidence("kdt-2024-satisfaction-survey", "2024년 만족도 조사"),
+    evidence("kdt-2024-student-reviews", "2024년 수강 후기"),
+    evidence("kdt-2025-satisfaction-survey", "2025년 만족도 조사"),
+    evidence("kdt-2025-student-reviews", "2025년 수강 후기"),
   ],
   en: [
-    { src: `${DIR}/kdt-2024-satisfaction-survey.png`, caption: "2024 survey" },
-    { src: `${DIR}/kdt-2024-student-reviews.png`, caption: "2024 reviews" },
-    { src: `${DIR}/kdt-2025-satisfaction-survey.png`, caption: "2025 survey" },
-    { src: `${DIR}/kdt-2025-student-reviews.png`, caption: "2025 reviews" },
+    evidence("kdt-2024-satisfaction-survey", "2024 survey"),
+    evidence("kdt-2024-student-reviews", "2024 reviews"),
+    evidence("kdt-2025-satisfaction-survey", "2025 survey"),
+    evidence("kdt-2025-student-reviews", "2025 reviews"),
   ],
 };

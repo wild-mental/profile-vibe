@@ -1,3 +1,4 @@
+import { Photo } from "@/components/ui/Photo";
 import { useT } from "@/i18n";
 import { STRINGS } from "@/i18n/strings";
 import {
@@ -35,12 +36,10 @@ export function PublishingSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img
-                  src="/assets/ai-skills-for-everyone-banner.jpg"
+                <Photo
+                  name="ai-skills-for-everyone-banner"
                   alt={t(s.bannerAlt)}
-                  width={1840}
-                  height={855}
-                  loading="lazy"
+                  sizes="(max-width: 833px) 100vw, 440px"
                 />
               </a>
               <a

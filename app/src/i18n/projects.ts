@@ -1,4 +1,5 @@
 import type { Localized } from "./types";
+import type { PhotoName } from "@/data/photos";
 
 /**
  * Project-band copy. Each entry pairs a stable id with Korean + English
@@ -65,7 +66,7 @@ export type LuxroboCopy = Omit<SimpleProject, "bullets"> & {
       pressIntro?: string;
       pressLinks?: readonly { href: string; label: string }[];
       noteAfter?: string;
-      gallery?: readonly { src: string; alt: string }[];
+      gallery?: readonly { name: PhotoName; alt: string }[];
     }[]
   >;
 };
@@ -462,11 +463,11 @@ export const LUXROBO: LuxroboCopy = {
         ],
         gallery: [
           {
-            src: "/assets/luxrobo-us-partnership-01.jpg",
+            name: "luxrobo-us-partnership-01",
             alt: "미국 파트너사 교육사업 협력 1",
           },
           {
-            src: "/assets/luxrobo-us-partnership-02.jpg",
+            name: "luxrobo-us-partnership-02",
             alt: "미국 파트너사 교육사업 협력 2",
           },
         ],
@@ -476,15 +477,15 @@ export const LUXROBO: LuxroboCopy = {
           "중동 지역 교육사업 개발 (UAE · 오만 · 바레인 · 말레이시아 등)",
         gallery: [
           {
-            src: "/assets/luxrobo-middle-east-edu-01.png",
+            name: "luxrobo-middle-east-edu-01",
             alt: "중동 교육사업 1",
           },
           {
-            src: "/assets/luxrobo-middle-east-edu-02.png",
+            name: "luxrobo-middle-east-edu-02",
             alt: "중동 교육사업 2",
           },
           {
-            src: "/assets/luxrobo-middle-east-edu-03.png",
+            name: "luxrobo-middle-east-edu-03",
             alt: "중동 교육사업 3",
           },
         ],
@@ -494,11 +495,11 @@ export const LUXROBO: LuxroboCopy = {
         noteAfter: " — 엔지니어 간 교류, 로마 Maker Fair, 상호 방문미팅 등",
         gallery: [
           {
-            src: "/assets/luxrobo-arduino-techexchange-01.png",
+            name: "luxrobo-arduino-techexchange-01",
             alt: "아두이노 기술협력 1",
           },
           {
-            src: "/assets/luxrobo-arduino-techexchange-02.png",
+            name: "luxrobo-arduino-techexchange-02",
             alt: "아두이노 기술협력 2",
           },
         ],
@@ -523,11 +524,11 @@ export const LUXROBO: LuxroboCopy = {
         ],
         gallery: [
           {
-            src: "/assets/luxrobo-us-partnership-01.jpg",
+            name: "luxrobo-us-partnership-01",
             alt: "US partner co-development · 1",
           },
           {
-            src: "/assets/luxrobo-us-partnership-02.jpg",
+            name: "luxrobo-us-partnership-02",
             alt: "US partner co-development · 2",
           },
         ],
@@ -537,15 +538,15 @@ export const LUXROBO: LuxroboCopy = {
           "Education-program development across the Middle East (UAE · Oman · Bahrain · Malaysia, etc.)",
         gallery: [
           {
-            src: "/assets/luxrobo-middle-east-edu-01.png",
+            name: "luxrobo-middle-east-edu-01",
             alt: "Middle East education program · 1",
           },
           {
-            src: "/assets/luxrobo-middle-east-edu-02.png",
+            name: "luxrobo-middle-east-edu-02",
             alt: "Middle East education program · 2",
           },
           {
-            src: "/assets/luxrobo-middle-east-edu-03.png",
+            name: "luxrobo-middle-east-edu-03",
             alt: "Middle East education program · 3",
           },
         ],
@@ -557,11 +558,11 @@ export const LUXROBO: LuxroboCopy = {
           " — engineer-to-engineer exchange, the Rome Maker Faire, and reciprocal site visits",
         gallery: [
           {
-            src: "/assets/luxrobo-arduino-techexchange-01.png",
+            name: "luxrobo-arduino-techexchange-01",
             alt: "Arduino technical exchange · 1",
           },
           {
-            src: "/assets/luxrobo-arduino-techexchange-02.png",
+            name: "luxrobo-arduino-techexchange-02",
             alt: "Arduino technical exchange · 2",
           },
         ],

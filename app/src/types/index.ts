@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
 export type EvidenceImage = {
+  /** Full-size image opened in the lightbox. */
   src: string;
+  /** Smaller version for the in-page thumbnail; defaults to `src`. */
+  thumb?: string;
   caption: string;
 };
 
